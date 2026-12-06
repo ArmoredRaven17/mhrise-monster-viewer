@@ -4282,7 +4282,7 @@ renderer.setAnimationLoop(() => {
   if (!booted || loadHold > 0) return;
   pose.step(poseRoots());
   if (carryLoop()) pose.step(poseRoots());   // a pass started over: the world group moved on, so lay the bones again
-  chains.step(pose.mixer ? pose.proxyBones : null, monsterFloorY());   // the bones the game simulates hang from the posed ones
+  chains.step(pose.mixer ? pose.tracked : null, monsterFloorY());   // the bones the game simulates hang from the posed ones
   followTravel();                          // the orbit camera rides the monster's travel
   inLoopTravel(lastInLoop);
   updateDepthBias();

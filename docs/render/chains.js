@@ -7,14 +7,26 @@
 //
 // A STAND-IN, not the game's solver (its meaning of each setting is NOT read): Verlet particles at the bones, stepped
 // at 60 Hz. The top bone follows the animation; each link below falls under gravity, loses `d` of its velocity a step,
-// turns `k` of the way back toward its rest angle relative to its parent, keeps its length, and stays inside a cone
+// turns `k` of the way back toward its rest angle relative to its parent (all three floored / scaled: K_MIN below), keeps its length, and stays inside a cone
 // of `a` around that rest direction. It lies on the floor; no collisions with the body. The bones are then turned to point along the particles.
-// Run after pose.step() every frame; bones the clip does not drive are put back to bind first, so nothing accumulates.
+// Run after pose.step() every frame; bones the clip does not drive are put back to their rest first, so nothing accumulates.
+//
+// REST (2026-12-06; Raven: "the whiskers are still very line and its head apendeges feel off still"): a chain's bind is
+// not how it hangs -- Amatsu's whiskers bind straight out sideways. `r` (tools\chain.py's REST SHAPE) is the first-frame
+// rotation of each bone from the one clip that animates it (em058_00_03025 trails the whiskers back along the body), and
+// a bone the current clip leaves alone is put there rather than at bind, so that shape is what the sim springs back to.
 import * as THREE from 'three';
 import { gidBonesOf } from './skeleton.js';
 
 const STEP = 1 / 60, MAX_STEPS = 6;
+// TUNED, not read (2026-12-06, same report): the file's own values taken as they stand hung every soft chain straight
+// down -- Amatsu's ears (springForce 0.0005, damping 0.0022, gravity -3) drooped 60 - 125 degrees per link, like legs,
+// and the whisker tips the same, where the game shows them sweeping back. So the reference shape (rest, else bind) is
+// taken as already hanging, and the sim only adds lag and sway: every chain springs back at least K_MIN a step, loses
+// at least D_MIN of its velocity a step, and feels G_SCALE of its gravity (a degree or two of sag per link).
+const K_MIN = 0.05, D_MIN = 0.1, G_SCALE = 0.25;
 const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3(), _d = new THREE.Vector3();
+const _e = new THREE.Vector3();
 const _q = new THREE.Quaternion(), _pq = new THREE.Quaternion(), _wq = new THREE.Quaternion(), _s = new THREE.Vector3();
 
 export class Chains {
@@ -36,6 +48,7 @@ export class Chains {
       const n = nodes.length;
       this.list.push({
         gids: c.b, nodes, bind: nodes.map(x => x.quaternion.clone()),
+        rest: nodes.map((x, i) => (c.r && c.r[i]) ? new THREE.Quaternion(...c.r[i]).normalize() : x.quaternion.clone()),
         g: new THREE.Vector3(...(c.g || [0, -9.8, 0])), d: +c.d || 0, k: +c.k || 0,
         lim: c.a || [], gc: c.gc || [],
         p: Array.from({ length: n }, () => new THREE.Vector3()),
@@ -48,7 +61,7 @@ export class Chains {
 
   reset(){ for (const ch of this.list) ch.init = false; this.last = 0; }
 
-  // driven: the set of gids the playing clip lays this frame (pose.proxyBones), or null when nothing plays;
+  // driven: the gids the playing clip has rotation tracks for (pose.tracked), or null when nothing plays;
   // floor: the ground's world height -- a chain lies on it rather than through it (the only collision here)
   step(driven, floor){
     this.floor = Number.isFinite(floor) ? floor : -Infinity;
@@ -56,9 +69,9 @@ export class Chains {
     const now = performance.now() / 1000;
     const dt = this.last ? Math.min(now - this.last, 0.1) : STEP;
     this.last = now;
-    // undriven bones back to bind: they keep this frame's result otherwise, and the next would build on it
+    // undriven bones back to their rest: they keep this frame's result otherwise, and the next would build on it
     for (const ch of this.list)
-      ch.nodes.forEach((n, i) => { if (!driven || !driven.has(ch.gids[i])) n.quaternion.copy(ch.bind[i]); });
+      ch.nodes.forEach((n, i) => { if (!driven || !driven.has(ch.gids[i])) n.quaternion.copy(ch.rest[i]); });
     if (!this.on) return;
     this.root.updateMatrixWorld(true);
     this.root.getWorldScale(_s); const sc = _s.y || 1;
@@ -75,16 +88,15 @@ export class Chains {
     }
     // springForce: a fraction per 60 Hz step that each link turns back toward its rest angle RELATIVE TO ITS PARENT.
     // INFERRED from the look, not read: pulling each particle toward its absolute animated position held Amatsu's
-    // whiskers straight (per step) or let Rathalos' folded wings sag to the floor (per second). Parent-relative, short
-    // stiff chains (wings, fins: k 0.03 - 0.2) barely move while a long soft one (Amatsu's whiskers: k 0.01 on ten
-    // links) adds a little bend per link and hangs.
-    const damp = 1 - Math.min(Math.max(ch.d, 0), 1), k = Math.min(Math.max(ch.k, 0), 1);
+    // whiskers straight (per step) or let Rathalos' folded wings sag to the floor (per second). Parent-relative, with
+    // the floors above (K_MIN, D_MIN, G_SCALE), every chain keeps close to its reference shape and lags behind motion.
+    const damp = 1 - Math.min(Math.max(ch.d, D_MIN), 1), k = Math.min(Math.max(ch.k, K_MIN), 1);
     for (let s = 0; s < steps; s++){
       p[0].copy(anim[0]); prev[0].copy(anim[0]);
       for (let i = 1; i < n; i++){
         _a.subVectors(p[i], prev[i]).multiplyScalar(damp);                 // velocity, damped
         prev[i].copy(p[i]);
-        _b.copy(ch.g).multiplyScalar(sc * STEP * STEP * (ch.gc[i] ?? 1));  // gravity, in scene units
+        _b.copy(ch.g).multiplyScalar(G_SCALE * sc * STEP * STEP * (ch.gc[i] ?? 1));  // gravity, in scene units
         p[i].add(_a).add(_b);
       }
       // lengths and cones, parent first: the reference direction of a link is the animated one, turned by however
@@ -95,6 +107,7 @@ export class Chains {
         _d.subVectors(p[i], p[i - 1]);
         const l = _d.length();
         if (l < 1e-6) _d.copy(_c); else _d.divideScalar(l);
+        _e.copy(_d);                                                        // the free direction
         _d.lerp(_c, k).normalize();                                         // the spring, toward the reference
         const lim = ch.lim[i - 1] ?? Math.PI / 2;
         const ang = _c.angleTo(_d);
@@ -104,7 +117,12 @@ export class Chains {
           _d.copy(_c).applyAxisAngle(_a.normalize(), lim);
         }
         p[i].copy(p[i - 1]).addScaledVector(_d, len[i]);
-        if (p[i].y < this.floor) p[i].y = this.floor;
+        // the spring, the cone and the floor MOVE the particle but give it no speed (prev moves the same): taken as
+        // velocity, each link's correction swung the next one further, and Amatsu's whisker tips whipped through
+        // 40 - 130 degrees every second. Only the length keeps its PBD velocity -- that is how the head's motion
+        // reaches the tip.
+        prev[i].addScaledVector(_d, len[i]).addScaledVector(_e, -len[i]);
+        if (p[i].y < this.floor){ prev[i].y += this.floor - p[i].y; p[i].y = this.floor; }
         // the turn this link took, for the next link's reference
         _pq.setFromUnitVectors(_b.subVectors(anim[i], anim[i - 1]).normalize(), _d);
         _q.copy(_pq);

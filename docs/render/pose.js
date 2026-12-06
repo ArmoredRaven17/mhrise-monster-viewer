@@ -155,6 +155,10 @@ export class PoseDriver {
     // the proxy is never added to the scene; it exists only to be sampled
     gltf.scene.updateMatrixWorld(true);
     this.proxyBones = new Map(bonesByGid(gltf.scene, poseJoints).map(e => [e.gid, e.node]));
+    // the gids this clip carries a rotation track for: proxyBones holds EVERY bone of the list's skeleton, so it cannot
+    // tell the physics chains (render/chains.js) which of their bones the clip leaves at bind
+    const rotTracked = new Set(clip.tracks.filter(t => t.name.endsWith('.quaternion')).map(t => t.name.slice(0, -11)));
+    this.tracked = new Set([...this.proxyBones].filter(([, n]) => rotTracked.has(n.name)).map(([gid]) => gid));
     // the proxy's LEAF per gid, kept beside the drivable node purely to carry joint scale
     this.proxyLeaves = new Map(bonesByGid(gltf.scene, poseJoints)
       .filter(e => e.leaf).map(e => [e.gid, e.leaf]));

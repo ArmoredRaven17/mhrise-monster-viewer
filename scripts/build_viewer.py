@@ -269,12 +269,13 @@ def repack(src_glb, jobs):
     # PHYSICS CHAINS (2026-12-06; Raven: "Amatsu has appendages that are straightened out to extreme lengths on its
     # face"): the bones the game simulates (tools\chain.py -> chains.json, from <id>.chain.48) carry no motion tracks,
     # so they used to stay at bind -- Amatsu's whiskers 29 m straight out. render/chains.js hangs them under the
-    # file's gravity / damping / spring / angle limits. b = bone ids top .. end (the top one follows the animation).
+    # file's gravity / damping / spring / angle limits. b = bone ids top .. end (the top one follows the animation);
+    # r = per bone, the rest rotation a clip authors for it (chain.py's REST SHAPE) or null, only when some bone has one.
     chp = os.path.join(folder, 'chains.json')
     if os.path.exists(chp):
         names = {n.get('name', '') for n in js.get('nodes', [])}
-        rec['chains'] = [{'b': c['bones'], 'g': c['gravity'], 'd': c['damping'], 'k': c['springForce'],
-                          'a': c['angleLimit'], 'gc': c['gravityCoef']}
+        rec['chains'] = [dict({'b': c['bones'], 'g': c['gravity'], 'd': c['damping'], 'k': c['springForce'],
+                               'a': c['angleLimit'], 'gc': c['gravityCoef']}, **({'r': c['rest']} if c.get('rest') else {}))
                          for c in json.load(open(chp, encoding='utf-8'))['chains']
                          if all('%d:%d' % (i, i) in names for i in c['bones'])]
     return js, bin_, pending, rec
