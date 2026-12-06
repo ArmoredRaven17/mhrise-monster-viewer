@@ -1,0 +1,359 @@
+r"""Build the MH Rise Monster Viewer's data from the converted game files (basic version).
+
+    python ..\tools\convert.py                  # enemy\*.mesh -> ..\conv\monster\<emNNN_VV>\
+    python scripts/build_viewer.py              # conv -> docs/
+    python scripts/build_viewer.py --only em001_00,em002_00
+    python scripts/build_viewer.py --max 2048   # texture size cap (default 1024, as the MHW viewer ships)
+
+Reads  ..\conv\monster\<key>\  model.glb, tex\*.png, manifest.json (tools\convert.py)
+Writes docs/:
+  models/monsters/<key>.glb   the model, its textures taken out (they ship once, as WebP); the default scene is
+                              the one WITH the damage-overlay meshes, which the page shows and hides itself
+  tex/<md5[:16]>.webp         each unique texture once: albedo lossy q90 (exact), normal lossless
+  monsters.json               the monster list (see `_about` inside)
+
+Forked from the MHW viewer's build_viewer.py. Hit zones are scripts\build_hitzones.py's. What is READ and what is INFERRED is the converter's (Rise-Extract\CLAUDE.md).
+"""
+import argparse, datetime, hashlib, io, json, os, re, sys
+from concurrent.futures import ProcessPoolExecutor
+
+import numpy as np
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+EXTRACT = os.path.dirname(REPO)
+sys.path.insert(0, HERE)
+from glbtools import glb_read, glb_write, joints_of, bone_nodes  # noqa: E402
+
+CONV = os.path.join(EXTRACT, 'conv', 'monster')
+NAMES = os.path.join(EXTRACT, 'notes', 'names.json')     # optional: {key: {name, source}}
+DOCS = os.path.join(REPO, 'docs')
+MODELS = os.path.join(DOCS, 'models', 'monsters')
+TEX = os.path.join(DOCS, 'tex')
+KEY_RE = re.compile(r'^(ems?)(\d{3})_(\d{2})$')
+ICONS = os.path.join(DOCS, 'assets', 'MonsterIcons')
+ICON_PATH = 'gui/80_Texture/boss_icon/%s_IAM.tex.28'
+# A model folder with no icon of its own -> the icon it shows. INFERRED: em086_05 (Crimson Glow Valstrax) has no
+# em086_05_IAM; the only other Valstrax icons are em086_00 and em086_08 (Risen), and Rise has no plain Valstrax, so
+# em086_00 is taken as Crimson Glow's.
+ICON_ALIAS = {'em086_05': 'em086_00'}
+
+
+def webp(job):
+    """(png path, kind, max side) -> (pooled name, w, h, bytes). Albedo lossy q90 with exact=True (the RGB under
+    alpha 0 is kept), normal lossless: the GU viewers' rule. A texture over `max` is downsized (Lanczos)."""
+    src, kind, cap = job
+    raw = open(src, 'rb').read()
+    h = hashlib.md5(raw + ('|%s|%d' % (kind, cap)).encode()).hexdigest()[:16]
+    name = 'tex/%s.webp' % h
+    out = os.path.join(DOCS, name)
+    im = Image.open(io.BytesIO(raw))
+    w0, h0 = im.size
+    if not os.path.exists(out):
+        if max(w0, h0) > cap:
+            k = cap / max(w0, h0)
+            im = im.resize((max(1, round(w0 * k)), max(1, round(h0 * k))), Image.LANCZOS)
+        if kind == 'normal':
+            im.convert('RGB').save(out, 'WEBP', lossless=True, method=4)
+        else:
+            im.save(out, 'WEBP', quality=90, exact=True, method=4)
+    return name, w0, h0, os.path.getsize(out)
+
+
+def _acc(js, bin_, i):
+    a = js['accessors'][i]
+    bv = js['bufferViews'][a['bufferView']]
+    dt = {5126: np.float32, 5125: np.uint32, 5123: np.uint16, 5121: np.uint8}[a['componentType']]
+    nc = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}[a['type']]
+    isz = np.dtype(dt).itemsize
+    off = bv.get('byteOffset', 0) + a.get('byteOffset', 0)
+    return np.array(np.ndarray((a['count'], nc), dt, bin_, off, (bv.get('byteStride', isz * nc), isz)))
+
+
+def spawn_geometry(js, bin_):
+    """The meshes drawn at spawn: their area-weighted surface centroid, the viewer's 'bulk' point (a VIEWER
+    CONSTRUCT measured on the bind pose; the page centres it on the grid)."""
+    cs, ws = [], []
+    for nd in js.get('nodes', []):
+        x = nd.get('extras') or {}
+        if 'mesh' not in nd or not (x.get('flags', 2) & 2):
+            continue
+        for prim in js['meshes'][nd['mesh']]['primitives']:
+            P = _acc(js, bin_, prim['attributes']['POSITION'])
+            T = P[_acc(js, bin_, prim['indices']).reshape(-1, 3)]
+            cs.append(T.mean(1))
+            ws.append(np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1) / 2)
+    if not cs:
+        return None
+    c, w = np.concatenate(cs), np.concatenate(ws)
+    bulk = (c * w[:, None]).sum(0) / max(w.sum(), 1e-12)
+    return [round(float(v), 3) for v in bulk]
+
+
+def fold_influences(js, bin_):
+    """8-influence primitives -> 4 (three.js skins with 4): keep the 4 largest, renormalise. -> largest weight lost."""
+    lost = 0.0
+    for m in js.get('meshes', []):
+        for p in m['primitives']:
+            a = p['attributes']
+            if 'JOINTS_1' not in a:
+                continue
+            J = np.concatenate([_acc(js, bin_, a['JOINTS_0']), _acc(js, bin_, a['JOINTS_1'])], axis=1)
+            W = np.concatenate([_acc(js, bin_, a['WEIGHTS_0']), _acc(js, bin_, a['WEIGHTS_1'])], axis=1)
+            order = np.argsort(-W, axis=1)
+            keep, drop = order[:, :4], order[:, 4:]
+            lost = max(lost, float(np.take_along_axis(W, drop, 1).max(initial=0.0)))
+            jt = _acc(js, bin_, a['JOINTS_0']).dtype
+            j4 = np.take_along_axis(J, keep, 1).astype(jt)
+            w4 = np.clip(np.take_along_axis(W, keep, 1), 0, None).astype(np.float32)
+            w4 /= np.maximum(w4.sum(1, keepdims=True), 1e-12)
+            for name, arr in (('JOINTS_0', j4), ('WEIGHTS_0', w4)):
+                acc = js['accessors'][a[name]]
+                bv = js['bufferViews'][acc['bufferView']]
+                off = bv.get('byteOffset', 0) + acc.get('byteOffset', 0)
+                raw = np.ascontiguousarray(arr).tobytes()
+                bin_[off:off + len(raw)] = raw
+            del a['JOINTS_1'], a['WEIGHTS_1']
+    return lost
+
+
+def eyelid_group(js, manifest_path):
+    """Group 90 when it is the closed-eye cover, the MHW viewer's rule: a group-90 mesh lying on the eye meshes.
+    Eye meshes = materials whose master material is an eye shader (EM_FakeEye.mmtr on 74 models, EM_eye.mmtr on 16,
+    em_037_02_FakeEye, EM_eye_Frost; READ from the mdf2). INFERRED (census 2026-12-05): on all 80 models that have both,
+    group 90 is one small body-material mesh whose box centre lies inside the eyes' box, and drawn it hides the eye
+    behind a scaly lid (Rathian: hidden, her orange slit-pupil eye shows). The game's switch (which state shows it)
+    is not read. Six small monsters have a group 90 and no eye mesh (Kelbi x2, Bullfango, Uroktor, Gargwa,
+    Bombadgy): unlike World, there too it is a closed lid over an eye painted into the body texture (checked by eye
+    on five, 2026-12-05), so it is off there as well."""
+    if not os.path.exists(manifest_path):
+        return None
+    man = json.load(open(manifest_path, encoding='utf-8'))
+    eyemats = {k for k, v in man.get('materials', {}).items()
+               if 'eye' in v.get('mmtr', '').split('/')[-1].lower()}
+
+    def box(mi):
+        lo, hi = np.full(3, 1e9), np.full(3, -1e9)
+        for p in js['meshes'][mi]['primitives']:
+            a = js['accessors'][p['attributes']['POSITION']]
+            lo, hi = np.minimum(lo, a['min']), np.maximum(hi, a['max'])
+        return lo, hi
+    eye, lids = None, []
+    for nd in js.get('nodes', []):
+        x = nd.get('extras') or {}
+        if 'mesh' not in nd:
+            continue
+        if x.get('material') in eyemats:
+            lo, hi = box(nd['mesh'])
+            eye = (lo, hi) if eye is None else (np.minimum(eye[0], lo), np.maximum(eye[1], hi))
+        if x.get('group') == 90:
+            lids.append(box(nd['mesh']))
+    if not lids:
+        return None
+    if eye is None:
+        return 90
+    pad = (eye[1] - eye[0]) * 0.1
+    on = all(np.all((b[0] + b[1]) / 2 >= eye[0] - pad) and np.all((b[0] + b[1]) / 2 <= eye[1] + pad) for b in lids)
+    return 90 if on else None
+
+
+def repack(src_glb, jobs):
+    """The converter's glb with its textures out: each material's albedo / normal goes into `extras` as a pooled
+    WebP (filled in after the pool runs). Returns the record the page needs."""
+    js, bin_ = glb_read(src_glb)
+    bin_ = bytearray(bin_)
+    lost = fold_influences(js, bin_)
+    if lost > 0.05:
+        print('  %s: folding 8 influences to 4 drops a weight of up to %.3f' % (src_glb, lost))
+    imgs, texs = js.get('images', []), js.get('textures', [])
+    folder = os.path.dirname(src_glb)
+    pending = []
+    for mat in js.get('materials', []):
+        ex = mat.setdefault('extras', {})
+        pbr = mat.get('pbrMetallicRoughness', {})
+        for slot, ref in (('albedo', pbr.pop('baseColorTexture', None)), ('normal', mat.pop('normalTexture', None))):
+            if not ref:
+                continue
+            png = os.path.join(folder, imgs[texs[ref['index']]['source']]['uri'].replace('/', os.sep))
+            jobs.append((png, slot))
+            pending.append((ex, slot, (png, slot)))
+    for k in ('images', 'textures', 'samplers'):
+        js.pop(k, None)
+    scenes = js.get('scenes', [])
+    js['scene'] = len(scenes) - 1 if scenes else 0
+    groups = {}
+    for nd in js.get('nodes', []):
+        x = nd.get('extras') or {}
+        if 'group' not in x or 'mesh' not in nd:
+            continue
+        g = groups.setdefault(x['group'], {'id': x['group'], 'meshes': 0, 'shown': 0})
+        g['meshes'] += 1
+        g['shown'] += 1 if x['flags'] & 2 else 0
+    lid = eyelid_group(js, os.path.join(folder, 'manifest.json'))
+    if lid in groups:
+        groups[lid]['spawnOff'] = True
+        groups[lid]['spawnWhy'] = 'off at spawn: it covers the eyes (taken as the closed eyelids)'
+    verts = sum(js['accessors'][p['attributes']['POSITION']]['count']
+                for m in js.get('meshes', []) for p in m['primitives'])
+    tris = sum(js['accessors'][p['indices']]['count'] // 3 for m in js.get('meshes', []) for p in m['primitives'])
+    rec = {'bulk': spawn_geometry(js, bin_), 'joints': joints_of(js),
+           'bones': sum(1 for n in js['nodes'] if re.match(r'^\d+:\d+$', n.get('name', ''))),
+           'verts': verts, 'tris': tris, 'meshes': len(js.get('meshes', [])),
+           'materials': len(js.get('materials', [])), 'meshGroups': [groups[k] for k in sorted(groups)]}
+    return js, bin_, pending, rec
+
+
+def publish_icons(keys):
+    r"""The game's monster icons (natives/STM/gui/80_Texture/boss_icon/<id>_IAM.tex.28: 256 px BC7 with alpha, READ;
+    large and small monsters alike) -> docs/assets/MonsterIcons/MHR-<id>_Icon.webp at 144 px, the other apps' icon
+    size. The .tex files are kept under ..\raw\. Returns {key: icon path} for the folders that have one."""
+    sys.path.insert(0, os.path.join(EXTRACT, 'tools'))
+    import tex
+    from pak import Fs
+    fs = None
+    os.makedirs(ICONS, exist_ok=True)
+    out = {}
+    for key in keys:
+        stem = ICON_ALIAS.get(key, key)
+        dst = os.path.join(ICONS, 'MHR-%s_Icon.webp' % stem)
+        if not os.path.exists(dst):
+            raw = os.path.join(EXTRACT, 'raw', *(ICON_PATH % stem).split('/'))
+            if not os.path.exists(raw):
+                fs = fs or Fs()
+                if not fs.has('natives/STM/' + ICON_PATH % stem):
+                    continue
+                os.makedirs(os.path.dirname(raw), exist_ok=True)
+                open(raw, 'wb').write(fs.read('natives/STM/' + ICON_PATH % stem))
+            im, _ = tex.decode(raw)
+            im.convert('RGBA').resize((144, 144), Image.LANCZOS).save(dst, 'WEBP', quality=90, exact=True, method=4)
+        out[key] = 'assets/MonsterIcons/MHR-%s_Icon.webp' % stem
+    return out
+
+
+def publish_motions(key):
+    r"""..\conv\monster\<key>\motions.json + mot\*.glb (tools\convert_anim.py) -> docs/poses/monsters/<key>/<list>.glb
+    (hard links where the drive allows, else copies) and the entry's `lists`: one per motion list of the folder's
+    motbank, labelled with its game file name, clips by the mot's own name."""
+    mj = os.path.join(CONV, key, 'motions.json')
+    if not os.path.exists(mj):
+        return []
+    man = json.load(open(mj, encoding='utf-8'))
+    out = []
+    for l in man['lists']:
+        stem = l['stem'].replace('.motlist', '')
+        rel = 'poses/monsters/%s/%s.glb' % (key, stem)
+        src, dst = os.path.join(CONV, key, l['glb']), os.path.join(DOCS, rel)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        if os.path.exists(dst):
+            os.remove(dst)
+        try:
+            os.link(src, dst)
+        except OSError:
+            import shutil
+            shutil.copyfile(src, dst)
+        out.append({'id': '%s:%s' % (key, stem), 'stem': stem, 'file': rel, 'shared': False,
+                    'label': stem, 'source': l['source'],
+                    'clips': [{'clip': c['clip'], 'dur': c['dur'], 'frames': c['frames'], 'loop': c['loop']}
+                              for c in l['clips']]})
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--only', default='', help='comma-separated folder keys; monsters.json keeps the others')
+    ap.add_argument('--max', type=int, default=1024, help='largest texture side shipped (default 1024)')
+    ap.add_argument('--jobs', type=int, default=max(1, (os.cpu_count() or 2) - 2))
+    ap.add_argument('--motions-only', action='store_true',
+                    help='only republish the motion lists into the existing monsters.json (no models / textures)')
+    ap.add_argument('--icons-only', action='store_true',
+                    help='only republish the icons into the existing monsters.json (no models / textures)')
+    a = ap.parse_args()
+    if a.motions_only or a.icons_only:
+        mon_path = os.path.join(DOCS, 'monsters.json')
+        mj = json.load(open(mon_path, encoding='utf-8'))
+        only = [k for k in a.only.split(',') if k]
+        todo = [e for e in mj['monsters'] if not only or e['id'] in only]
+        icons = publish_icons([e['id'] for e in todo]) if a.icons_only else {}
+        for e in todo:
+            if a.icons_only:
+                e['icon'] = icons.get(e['id'])
+                print('%s  icon %s' % (e['id'], e['icon']))
+            if a.motions_only:
+                e['lists'] = publish_motions(e['id'])
+                print('%s  %d lists, %d clips' % (e['id'], len(e['lists']), sum(len(l['clips']) for l in e['lists'])))
+        with open(mon_path, 'w', encoding='utf-8') as f:
+            json.dump(mj, f, ensure_ascii=False, indent=1)
+        return
+    os.makedirs(MODELS, exist_ok=True)
+    os.makedirs(TEX, exist_ok=True)
+    names = json.load(open(NAMES, encoding='utf-8')) if os.path.exists(NAMES) else {}
+
+    keys = sorted(k for k in os.listdir(CONV)
+                  if KEY_RE.match(k) and os.path.exists(os.path.join(CONV, k, 'manifest.json')))
+    only = [k for k in a.only.split(',') if k]
+    todo = [k for k in keys if not only or k in only]
+    mon_path = os.path.join(DOCS, 'monsters.json')
+    old = {}
+    if only and os.path.exists(mon_path):
+        old = {m['id']: m for m in json.load(open(mon_path, encoding='utf-8'))['monsters']}
+
+    icons = publish_icons(todo)
+    built, jobs = [], []
+    for key in todo:
+        kind, num, sub = KEY_RE.match(key).groups()
+        nm = names.get(key) or {}
+        e = {'id': key, 'em': kind + num, 'sub': sub, 'small': kind == 'ems',
+             'name': nm.get('name'), 'nameRom': nm.get('name'), 'nameSource': nm.get('source'),
+             'icon': icons.get(key), 'speciesIdx': nm.get('speciesCode'), 'species': nm.get('species'),
+             'speciesSource': nm.get('speciesSource'), 'enemyType': nm.get('enemyType'),
+             'sizeBase': 1.0, 'lists': publish_motions(key), 'parts': []}
+        rel = 'models/monsters/%s.glb' % key
+        js, bin_, pending, rec = repack(os.path.join(CONV, key, 'model.glb'), jobs)
+        rec['glb'] = rel
+        e.update(rec)
+        e['boneNodes'] = bone_nodes(js)
+        built.append((js, bin_, pending, os.path.join(DOCS, rel)))
+        old[key] = e
+        print('%s  %s' % (key, e['name'] or '(no name yet)'))
+
+    uniq = sorted(set(jobs))
+    print('textures: %d unique, max side %d' % (len(uniq), a.max))
+    with ProcessPoolExecutor(a.jobs) as ex:
+        res = dict(zip(uniq, ex.map(webp, [(p, k, a.max) for p, k in uniq], chunksize=2)))
+    for js, bin_, pending, dst in built:
+        for ex_, slot, job in pending:
+            ex_[slot] = res[job][0]
+        glb_write(dst, js, bin_)
+
+    mons = sorted(old.values(), key=lambda m: (m['small'], m['id']))
+    out = {'version': 1, 'generated': datetime.datetime.now().isoformat(timespec='seconds'),
+           '_about': {
+               'rom': 'Models, skeletons, materials and textures are read from the PC game files (MH Rise with '
+                      'Sunbreak, re_chunk_000.pak + patch_001) by Rise-Extract\\tools: own KPKA pak, MESH, MDF2 and '
+                      'TEX readers. Model folders are enemy/<em|ems>NNN/VV/mod (file names found by their hashes).',
+               'inferred': 'Units are metres; the damage-overlay meshes are the ones whose material name contains '
+                           '"damage"; texture channels (NRRT / NRMR: normal X in A, Y in G; ALBD alpha is not opacity, '
+                           'the AlphaMap is, cut at the material\'s "Nuki"); the normal map green flip; "@" texture paths '
+                           'resolve to <path>.28.stm. bulk is a viewer construct: the area-weighted centroid of the spawn '
+                           'meshes, put at the grid centre. See Rise-Extract\\CLAUDE.md.',
+               'names': 'name / species from ..\\notes\\names.json (tools\\names.py: enemy type -> Tag_EM_Name text; '
+                        'species = the Hunter\'s Notes family of MonsterListBossData_MR; see Rise-Extract\\CLAUDE.md).',
+               'motions': 'lists: each folder\'s motbank motlists (tools\\convert_anim.py), clips by the mot\'s own name; '
+                          'tracks on bones the mesh lacks are baked into the child below (in-between bones) or dropped.',
+               'icons': 'gui/80_Texture/boss_icon/<id>_IAM (READ); em086_05 shows em086_00\'s (INFERRED: it has none of its own).',
+               'not_read': 'Size multipliers, part breaks, cut tails, which mesh groups show at spawn (every '
+                           'non-damage group is on). Small = the ems file prefix.',
+               'textures': 'largest side %d (game base files up to 1024 for a body; the streaming copies, up to 4096, '
+                           'are not used)' % a.max},
+           'monsters': mons}
+    with open(mon_path, 'w', encoding='utf-8') as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    size = sum(os.path.getsize(os.path.join(TEX, f)) for f in os.listdir(TEX))
+    msize = sum(os.path.getsize(os.path.join(MODELS, f)) for f in os.listdir(MODELS))
+    print('monsters.json: %d monsters; tex/ %d files %.1f MB; models %.1f MB' %
+          (len(mons), len(os.listdir(TEX)), size / 1e6, msize / 1e6))
+
+
+if __name__ == '__main__':
+    main()
