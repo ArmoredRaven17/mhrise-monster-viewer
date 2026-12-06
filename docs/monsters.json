@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-05T22:17:30",
+ "generated": "2026-12-05T23:18:16",
  "_about": {
   "rom": "Models, skeletons, materials and textures are read from the PC game files (MH Rise with Sunbreak, re_chunk_000.pak + patch_001) by Rise-Extract\\tools: own KPKA pak, MESH, MDF2 and TEX readers. Model folders are enemy/<em|ems>NNN/VV/mod (file names found by their hashes).",
   "inferred": "Units are metres; the damage-overlay meshes are the ones whose material name contains \"damage\"; texture channels (NRRT / NRMR: normal X in A, Y in G; ALBD alpha is not opacity, the AlphaMap is, cut at the material's \"Nuki\"); the normal map green flip; \"@\" texture paths resolve to <path>.28.stm. bulk is a viewer construct: the area-weighted centroid of the spawn meshes, put at the grid centre. See Rise-Extract\\CLAUDE.md.",
@@ -45996,9 +45996,9 @@
    ],
    "parts": [],
    "bulk": [
-    -0.052,
-    0.275,
-    -0.448
+    -0.051,
+    0.282,
+    -0.488
    ],
    "joints": [
     {
@@ -46231,7 +46231,7 @@
     {
      "id": 100,
      "meshes": 1,
-     "shown": 0
+     "shown": 1
     },
     {
      "id": 101,
@@ -292659,8 +292659,8 @@
    "parts": [],
    "bulk": [
     -0.0,
-    -0.225,
-    1.342
+    1.581,
+    2.449
    ],
    "joints": [
     {
@@ -293373,7 +293373,7 @@
     {
      "id": 0,
      "meshes": 4,
-     "shown": 3
+     "shown": 4
     },
     {
      "id": 1,
