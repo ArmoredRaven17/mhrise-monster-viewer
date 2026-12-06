@@ -162,7 +162,7 @@ export async function clipFor(list, clipName, modelUrl){
 // Not drawn: the blend's add-normal map and its small UV ripple, and the slime's metal / roughness factors (the
 // viewer has no game lighting). The weights the game sets per state are not read: the Parts panel sets them.
 export const stateTime = { value: 0 };
-export function setStateTime(t){ stateTime.value = t; }
+export function setStateTime(t){ stateTime.value = t; playMaterialParams(t); }
 const STATE_KIND = { EM063_Mt: 'grow', BTK001_Mt: 'tint' };
 function stateBlend(mat, x, jobs){
   const cb = x.mrl.cb, kind = STATE_KIND[x.mrl.type];
@@ -287,6 +287,168 @@ function hairBlend(mat, hair, jobs){
   };
 }
 
+// ---- Rise played material parameters ----------------------------------------------------------
+// The game does not leave a monster's glow in its material file: it PLAYS material parameters from the monster's
+// material_param_change files (tools/matanim.py: which parameter of which material, and keyed curves, grouped into
+// states). tools/convert.py puts them on the material (extras.anim: { fps, tracks: the RESTING state's, states:
+// { group id: { in, loop, out: { parameter: { frames, keys: [[frame, value | [r, g, b, a]]] } } } } }), and this
+// plays them every frame, keys joined by straight lines (the files' interpolation codes are not read). Raven,
+// 2026-12-06: "Continue decoding Valstrax effects"; "we also have Risen Crimson Glow that needs work"; then "Crimson
+// Glow I believe has more glow effects in addition to what we have now. Risen CG looks pretty rough currently".
+// Only the parameters below are drawn; what each does in the game's shader is INFERRED from its name:
+//   EmissiveChange_intensity   the strength of the emissive map (extras.emi: Crimson Glow's red jets, chest, mouth)
+//   BaseColorParam             the albedo's tint
+//   emiColor_G / _B, emiColor_intensity, color_R_futi, futi_val   Risen's state mask (glowLayer below)
+//   R_ / G_ALBRGHchange_Intensity, ALBRGHchange_Emi_Color         the burn (glowLayer below)
+// GLOW STATES (setGlowState; the page's Parts panel, monsters.json `glow`): the groups switched on play over the
+// resting tracks -- a group's `in` once, then its `loop`, or the `in`'s last key held when it has no loop. What
+// starts a group in the game is NOT read, nor its `out` played: switching one off drops straight back to rest.
+const _k = [0, 0, 0, 0];
+function keyAt(tr, frame, hold){
+  const ks = tr.keys, f = hold ? Math.min(frame, tr.frames) : (tr.frames > 0 ? frame % tr.frames : 0);
+  let i = 0;
+  while (i < ks.length - 1 && ks[i + 1][0] <= f) i++;
+  const a = ks[i], b = ks[Math.min(i + 1, ks.length - 1)];
+  const w = b[0] > a[0] ? Math.min(Math.max((f - a[0]) / (b[0] - a[0]), 0), 1) : 0;
+  if (typeof a[1] === 'number') return a[1] + (b[1] - a[1]) * w;
+  for (let c = 0; c < 4; c++) _k[c] = a[1][c] + (b[1][c] - a[1][c]) * w;
+  return _k;
+}
+const gu = (m, k) => m.userData.glow && m.userData.glow.u[k];
+const set3 = (u, v) => { if (u) u.value.set(v[0], v[1], v[2]); };
+const lin1 = v => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));   // a display colour's channel, linear
+const PLAYED = {
+  // no cap: Crimson Glow's map is pure red, so past 1 it only saturates; the bloom (Effects panel) takes the rest
+  EmissiveChange_intensity: (m, v) => { if (m.emissiveMap) m.emissiveIntensity = v; },
+  BaseColorParam: (m, v) => m.color.setRGB(v[0], v[1], v[2]),
+  emiColor_G: (m, v) => set3(gu(m, 'uEmiG'), v),
+  emiColor_B: (m, v) => set3(gu(m, 'uEmiB'), v),
+  emiColor_intensity: (m, v) => { const u = gu(m, 'uOver'); if (u) u.value.y = v; },
+  color_R_futi: (m, v) => { const u = gu(m, 'uFutiCol'); if (u) u.value.set(lin1(v[0]), lin1(v[1]), lin1(v[2])); },
+  futi_val: (m, v) => { const u = gu(m, 'uOver'); if (u) u.value.x = v; },
+  R_ALBRGHchange_Intensity: (m, v) => { const u = gu(m, 'uBurn'); if (u) u.value.x = v; },
+  G_ALBRGHchange_Intensity: (m, v) => { const u = gu(m, 'uBurn'); if (u) u.value.y = v; },
+  ALBRGHchange_Emi_Color: (m, v) => set3(gu(m, 'uBurnEmi'), v),
+};
+// what a parameter holds when nothing plays it: the material file's own value
+function animSetup(mat, x){
+  const an = x.anim, o = x.over || {}, b = x.burn || {};
+  const names = new Set(Object.keys(an.tracks || {}));
+  for (const g in (an.states || {})) for (const ph in an.states[g]) for (const p in an.states[g][ph]) names.add(p);
+  mat.userData.anim = an;
+  mat.userData.animParams = [...names].filter(p => PLAYED[p]);
+  mat.userData.animDef = {
+    EmissiveChange_intensity: x.emi ? (x.emi.intensity || 0) : 0,
+    BaseColorParam: [mat.color.r, mat.color.g, mat.color.b, 1],
+    emiColor_G: o.emiG || [0, 0, 0], emiColor_B: o.emiB || [0, 0, 0], emiColor_intensity: o.emiK || 0,
+    color_R_futi: o.futiColor || [0, 0, 0], futi_val: o.futi === undefined ? 1 : o.futi,
+    R_ALBRGHchange_Intensity: b.r || 0, G_ALBRGHchange_Intensity: b.g || 0, ALBRGHchange_Emi_Color: b.emi || [0, 0, 0],
+  };
+}
+let glowOn = [];                              // the groups switched on: [{ g: group id, t0: when }]
+export function setGlowState(groups){
+  const t0 = stateTime.value;
+  glowOn = (groups || []).map(g => ({ g: String(g), t0 }));
+  playMaterialParams(t0);
+}
+function playMaterialParams(t){
+  for (const m of monsterMats){
+    const an = m.userData.anim;
+    if (!an) continue;
+    const fps = an.fps || 60;
+    for (const p of m.userData.animParams){
+      let tr = an.tracks && an.tracks[p], frame = t * fps, hold = false;
+      for (const on of glowOn){
+        const st = an.states && an.states[on.g];
+        if (!st) continue;
+        const inP = st.in && st.in[p], loopP = st.loop && st.loop[p];
+        if (!inP && !loopP) continue;
+        const f = Math.max(0, (t - on.t0) * fps);
+        const first = st.in && Object.values(st.in)[0], n = first ? first.frames : 0;
+        if (inP && f < n){ tr = inP; frame = f; hold = true; }
+        else if (loopP){ tr = loopP; frame = Math.max(0, f - n); hold = false; }
+        else { tr = inP; frame = n; hold = true; }
+      }
+      PLAYED[p](m, tr ? keyAt(tr, frame, hold) : m.userData.animDef[p]);
+    }
+  }
+}
+
+// VALSTRAX'S MASKS (Crimson Glow and Risen; tools/convert.py extras.over, extras.burn). The shaders are NOT read (the
+// master material file was not found in the pak by name, 2026-12-06), so both are stand-ins from the parameters'
+// names and the masks' channels; the masks, colours and curves themselves are READ.
+//
+// RISEN'S STATE MASK (em_086_OverMystery.mmtr binds maskMap = em086_08_overcome_CMM). READ by laying each channel
+// over the albedo: R the darkened skin (wing arms, back, tail, blades: 23% of the body, mostly 0.7 - 0.98, soft
+// edged), G pale highlights, B the red vents. color_R is near black; color_R_futi ("futi" = fuchi, an edge) purple;
+// futi_val 0.5 - 0.8 on the body, played, and a constant 1 on the wings, where color_R_futi is not played at all.
+//   the skin turns to color_R by the mask's R;
+//   the edge glows color_R_futi in a band of the mask's soft rim, 1 - futi_val wide: none at futi_val 1 (the wings),
+//   wider as futi_val falls (0.28 in the Risen burst, the rim then red);
+//   G and B glow emiColor_G / emiColor_B, times emiColor_intensity.
+// WHY THAT READING OF futi_val (INFERRED): the wings hold it at 1 and are never played a color_R_futi, the body is
+// played both -- so at 1 the edge colour should do nothing. Two other readings were drawn the same day and dropped:
+//   the edge as everything BELOW futi_val, glowing at the colour's raw value: the wings (futi_val 1, the mask mostly
+//   under 1) glowed lavender from edge to edge -- Raven: "There is also bright purple marks, which look like a mask
+//   to me";
+//   the same split as skin colour, not a glow: the wing blades a flat saturated violet, the body's black patches gone.
+//
+// THE BURN (ALBRGHchange_MSK = *_burn_CMM: R the body's regions, G the wing blades): the albedo turns to
+// ALBRGHchange_Color by mask x R_ / G_ALBRGHchange_Intensity (0 at rest, 1.2 - 1.4 charged), and on Risen glows
+// ALBRGHchange_Emi_Color by the same weight.
+//
+// COLOURS: color_R, color_R_futi and ALBRGHchange_Color are taken as display colours and linearised (INFERRED: the
+// files store them as bytes / 255; raw, color_R drew the blades as mid-grey slabs, and the edge a pale lavender
+// where the file's colour is a deep purple). emiColor_G / _B and ALBRGHchange_Emi_Color are used as they are.
+function glowLayer(mat, x, jobs){
+  const over = x.over && x.over.mask ? x.over : null, burn = x.burn && x.burn.mask ? x.burn : null;
+  const lin = c => c.map(v => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
+  const u = {};
+  if (over){
+    Object.assign(u, {
+      tOver: { value: null }, uColR: { value: new THREE.Vector3(...lin(over.colorR)) },
+      uFutiCol: { value: new THREE.Vector3(...lin(over.futiColor)) },
+      uEmiG: { value: new THREE.Vector3(...over.emiG) }, uEmiB: { value: new THREE.Vector3(...over.emiB) },
+      uOver: { value: new THREE.Vector2(over.futi, over.emiK) },
+    });
+    jobs.push(getTexture(over.mask, { linear: true }).then(t => { u.tOver.value = t; }));
+  }
+  if (burn){
+    Object.assign(u, {
+      tBurn: { value: null }, uBurnCol: { value: new THREE.Vector3(...lin(burn.color)) },
+      uBurn: { value: new THREE.Vector2(burn.r || 0, burn.g || 0) },
+      uBurnEmi: { value: new THREE.Vector3(...(burn.emi || [0, 0, 0])) },
+    });
+    jobs.push(getTexture(burn.mask, { linear: true }).then(t => { u.tBurn.value = t; }));
+  }
+  mat.userData.glow = { u };
+  mat.customProgramCacheKey = () => 'rise-glow-6' + (over ? 'o' : '') + (burn ? 'b' : '');
+  mat.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, u);
+    const head = (over ? `uniform sampler2D tOver;
+uniform vec3 uColR, uFutiCol, uEmiG, uEmiB;
+uniform vec2 uOver;
+` : '') + (burn ? `uniform sampler2D tBurn;
+uniform vec3 uBurnCol, uBurnEmi;
+uniform vec2 uBurn;
+` : '');
+    const base = (over ? `
+  vec3 oM = texture2D(tOver, vMapUv).rgb;
+  float oW = 1.0 - uOver.x;
+  float oRim = oW > 0.001 ? smoothstep(0.0, oW * 0.4, oM.r) * (1.0 - smoothstep(oW * 0.4, oW, oM.r)) : 0.0;
+  diffuseColor.rgb = mix(diffuseColor.rgb, uColR, oM.r);` : '') + (burn ? `
+  vec3 bM = texture2D(tBurn, vMapUv).rgb;
+  float bW = clamp(bM.r * uBurn.x + bM.g * uBurn.y, 0.0, 1.0);
+  diffuseColor.rgb = mix(diffuseColor.rgb, uBurnCol, bW);` : '');
+    const emi = (over ? `
+  totalEmissiveRadiance += uFutiCol * oRim + (uEmiG * oM.g + uEmiB * oM.b) * uOver.y;` : '') + (burn ? `
+  totalEmissiveRadiance += uBurnEmi * bW;` : '');
+    sh.fragmentShader = head + sh.fragmentShader
+      .replace('#include <map_fragment>', '#include <map_fragment>' + base)
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>' + emi);
+  };
+}
+
 // ---- the model ------------------------------------------------------------------------------
 // rec: a model record of monsters.json (the monster itself, or one of its `parts`). ctx: { wire }
 export async function loadMonster(rec, ctx){
@@ -330,6 +492,8 @@ export async function loadMonster(rec, ctx){
         // a body material whose type's state blend is read (the slime, above); not on the overlay layers
         if (STATE_KIND[mrl.type] && mrl.cb && !mrl.blend && x.parts && x.blend) stateBlend(mat, x, jobs);
         else if (x.hair && x.hair.map) hairBlend(mat, x.hair, jobs);   // Rise fur colour (above)
+        else if ((x.over && x.over.mask) || (x.burn && x.burn.mask)) glowLayer(mat, x, jobs);  // Valstrax's masks (above)
+        if (x.anim && (x.anim.tracks || x.anim.states)) animSetup(mat, x);   // the parameters the game plays (above)
       }
       mat.wireframe = !!(ctx && ctx.wire);
       if (x.albedo && mat.userData.layer !== 'sphere') jobs.push(getTexture(x.albedo).then(t => { mat.map = t; mat.needsUpdate = true; }));
@@ -337,7 +501,10 @@ export async function loadMonster(rec, ctx){
       // AN EYE THAT ONLY GLOWS (tools\convert.py extras.emi; Raven, 2026-12-06: "Rakna's eyes are not showing"): its
       // albedo is near black and the eye is painted in the emissive map, so the map is drawn as the emissive, tinted
       // by Emissive_Color. Emissive_Intensity (up to 6) is capped at 1: no bloom here, so more would only clip.
-      if (x.emi && x.emi.map && mat.emissive) jobs.push(getTexture(x.emi.map).then(t => {
+      // Crimson Glow Valstrax's body glow comes the same way (its EmissiveChangeMap), its strength then played.
+      // extras.emi.linear: the map's bytes are linear (its TEX format is not an sRGB one: em086_05_EMI_MSK, READ);
+      // read as sRGB it drew about a third as bright
+      if (x.emi && x.emi.map && mat.emissive) jobs.push(getTexture(x.emi.map, x.emi.linear ? { linear: true } : undefined).then(t => {
         mat.emissiveMap = t; mat.emissive.setRGB(...(x.emi.color || [1, 1, 1]));
         mat.emissiveIntensity = Math.min(1, x.emi.intensity || 1); mat.needsUpdate = true; }));
       made.set(src, mat);

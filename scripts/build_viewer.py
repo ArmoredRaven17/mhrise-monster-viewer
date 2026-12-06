@@ -216,6 +216,19 @@ def repack(src_glb, jobs):
             png = os.path.join(folder, emi['map'].replace('/', os.sep))
             jobs.append((png, 'albedo'))
             pending.append((emi, 'map', (png, 'albedo')))
+        # Risen Valstrax's state mask (tools\convert.py extras.over: R recoloured skin, G highlights, B vents): pooled
+        # like the albedo; the page reads it as data, not colour
+        over = ex.get('over')
+        if over and over.get('mask'):
+            png = os.path.join(folder, over['mask'].replace('/', os.sep))
+            jobs.append((png, 'albedo'))
+            pending.append((over, 'mask', (png, 'albedo')))
+        # Valstrax's burn mask (tools\convert.py extras.burn: R the body's regions, G the wing blades): the same
+        burn = ex.get('burn')
+        if burn and burn.get('mask'):
+            png = os.path.join(folder, burn['mask'].replace('/', os.sep))
+            jobs.append((png, 'albedo'))
+            pending.append((burn, 'mask', (png, 'albedo')))
         # an effect layer's grey maps (tools\convert.py extras.fx): pooled like the albedo, named in place
         fx = ex.get('fx')
         for slot in ('alpha', 'mask'):
@@ -271,6 +284,18 @@ def repack(src_glb, jobs):
     # so they used to stay at bind -- Amatsu's whiskers 29 m straight out. render/chains.js hangs them under the
     # file's gravity / damping / spring / angle limits. b = bone ids top .. end (the top one follows the animation);
     # r = per bone, the rest rotation a clip authors for it (chain.py's REST SHAPE) or null, only when some bone has one.
+    # GLOW STATES (2026-12-06; Raven: "Crimson Glow I believe has more glow effects in addition to what we have now"):
+    # the groups of played material parameters a material carries besides its resting ones (tools\matanim.py groups ->
+    # tools\convert.py extras.anim.states). The page's Parts panel lists them; n = the label, g = the group ids
+    # played together. The files do not name a group or say what starts it, so the labels are GLOW_STATES' (INFERRED
+    # from which materials and parameters each group plays), or "State <id>" for a model with no entry.
+    gids = sorted({int(g) for mat in js.get('materials', [])
+                   for g, st in ((mat.get('extras') or {}).get('anim') or {}).get('states', {}).items()
+                   if set(st) != {'loop'}})
+    if gids:
+        named = GLOW_STATES.get(os.path.basename(folder))
+        rec['glow'] = ([{'n': n, 'g': g} for n, g in named if all(x in gids for x in g)] if named
+                       else [{'n': 'State %d' % g, 'g': [g]} for g in gids])
     chp = os.path.join(folder, 'chains.json')
     if os.path.exists(chp):
         names = {n.get('name', '') for n in js.get('nodes', [])}
@@ -279,6 +304,22 @@ def repack(src_glb, jobs):
                          for c in json.load(open(chp, encoding='utf-8'))['chains']
                          if all('%d:%d' % (i, i) in names for i in c['bones'])]
     return js, bin_, pending, rec
+
+
+# Labels for the glow states (see `glow` above). INFERRED, per group, from what it plays (tools\matanim.py <id>):
+#   Crimson Glow  3: film / jet EmissiveChange 0.4 - 1.2 and the jets' burn (G_ALBRGHchange 1.4)   2: the body's burn
+#                 (R_ALBRGHchange 1.4) and the eye darkening   11: every EmissiveChange up to 6 - 8   12: down to 0 and
+#                 back to the resting value   4: every EmissiveChange to 0
+#   Risen         16 + 17 (and 20 + 21, 22 + 23): the two halves of one state, one group per `kind` (5 and 2) -- the
+#                 resting state is the pair 18 + 19 the same way. 16 + 17: BaseColorParam to white, EmissiveChange 1 - 2,
+#                 the rim red. 3 / 11 / 12: the body's burn with its red ALBRGHchange_Emi_Color.
+GLOW_STATES = {
+    'em086_05': [('Wings charged (3)', [3]), ('Chest charged (2)', [2]), ('Wings and chest charged (3 + 2)', [3, 2]),
+                 ('Burst (11)', [11]), ('Cooling down (12)', [12]), ('Glow off (4)', [4])],
+    'em086_08': [('Risen burst (16 + 17)', [16, 17]), ('Risen, between (20 + 21)', [20, 21]),
+                 ('Risen fading (22 + 23)', [22, 23]), ('Burn (3)', [3]), ('Burn, burst (11)', [11]),
+                 ('Burn cooling (12)', [12]), ('Chest charged (2)', [2]), ('Glow off (4)', [4])],
+}
 
 
 def publish_icons(keys):

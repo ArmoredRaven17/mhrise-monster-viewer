@@ -583,6 +583,12 @@ input[type=range]{width:100%;accent-color:var(--accent)}
                the game sets at run time, one per mask channel and side. A slider per weight the model's mask uses;
                hidden on a monster without one. -->
           <div id="monSlime" hidden></div>
+          <!-- GLOW STATES (render/monster.js setGlowState; monsters.json `glow`). Raven, 2026-12-06: "Crimson Glow I
+               believe has more glow effects in addition to what we have now". The game plays a monster's glow from
+               groups of material-parameter curves; the resting group plays by itself, this picks another to play
+               over it. The labels are the build's (INFERRED from what each group plays; the number is the group's id
+               in the game's file). Hidden on a monster with none: only the two Valstrax so far. -->
+          <div class="field" id="monGlowRow" hidden><label for="monGlow" title="The glow the game plays on this monster's materials, state by state. The game's own trigger for each is not read.">Glow State</label><select id="monGlow"></select></div>
         </div>
       </section>
 
@@ -1177,7 +1183,7 @@ import { loadMonster, releaseMonster, restoreBind, clipFor, applyMeshGroups, gro
          setUndefinedMaterialVisible, setProxyVisible, proxyCount, hideEffects, effectCount, trimTextureCache,
          applyHeatmap, clearHeatmap, applyFlat, parseZones, heatColor, zoneCapsules,
          ZONE_CAPSULE_COLOURS, ZONE_CAPSULE_AUTO, zoneCapsuleColour, EXTRACT_RGB,
-         monsterMats, setStateTime, setStateWeights, stateMaterials } from './render/monster.js';
+         monsterMats, setStateTime, setStateWeights, stateMaterials, setGlowState } from './render/monster.js';
 
 const errEl = document.getElementById('err');
 const errors = [];
@@ -2980,6 +2986,21 @@ function buildGroups(){
   monTailRow.hidden = !(e && (e.parts || []).length);
   monTail.checked = state.tail;
   buildSlime();
+  buildGlow();
+}
+// ---- the glow states (render/monster.js setGlowState) -------------------------------------------------------
+// state.parts.glow: 0 = resting, n = monsters.json glow[n - 1]
+function buildGlow(){
+  const e = entry(), list = (e && e.glow) || [];
+  const row = document.getElementById('monGlowRow'), sel = document.getElementById('monGlow');
+  row.hidden = !list.length;
+  sel.innerHTML = '';
+  if (!(state.parts.glow >= 1 && state.parts.glow <= list.length)) state.parts.glow = 0;
+  ['Resting', ...list.map(x => x.n)].forEach((n, i) => sel.appendChild(new Option(n, String(i))));
+  sel.value = String(state.parts.glow);
+  const apply = () => setGlowState(state.parts.glow ? list[state.parts.glow - 1].g : []);
+  sel.onchange = () => { state.parts.glow = +sel.value; apply(); saveState(); };
+  apply();
 }
 // ---- the slime (render/monster.js stateBlend) ---------------------------------------------------------------
 // Eight weights, fPartsMaskA..D, X..W, in the game's order; each pairs a mask channel with a side of the model (the
