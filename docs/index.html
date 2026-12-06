@@ -564,6 +564,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
               </div>
             </div>
           </div>
+          <!-- THE PHYSICS CHAINS (render/chains.js): whiskers, fins, manes and tails' tips the game simulates, hung
+               from the posed bones by a stand-in solver. Off puts them back where the clip leaves them (at bind).
+               Hidden on a monster with no chain file. -->
+          <label class="chk" id="animPhysRow" hidden title="Bones the game moves with physics (Amatsu's whiskers, fins, manes) hang and sway; off leaves them at their rest pose"><input type="checkbox" id="animPhys">Physics (whiskers, fins, manes)</label>
         </div>
       </section>
 
@@ -1167,6 +1171,7 @@ import { renderCameraFor, LENS_DEFAULT, LENS_TYPES, SQUEEZES } from './render/le
 import { initAssets, loadJson } from './render/assets.js';
 import { allMats, setWire, setBiasUnitsPerStep } from './render/material.js';
 import { PoseDriver } from './render/pose.js';
+import { Chains } from './render/chains.js';
 import { createFloorGrid } from './render/grid.js';
 import { loadMonster, releaseMonster, restoreBind, clipFor, applyMeshGroups, groupLabel,
          setUndefinedMaterialVisible, setProxyVisible, proxyCount, hideEffects, effectCount, trimTextureCache,
@@ -2719,7 +2724,7 @@ function applyCameraState(c){
 // the monster stays where it is framed and the world goes past. Both checkboxes stay in the (hidden) Debug
 // panel, and resetHiddenDebug applies these defaults from DEBUG_DEFAULTS.
 const state = { id: '', list: '', clip: '', groups: null, parts: {}, loop: true, tail: false,
-                anchor: false, groundLock: false,
+                anchor: false, groundLock: false, physics: true,
                 // all OFF by default: see applyUndef, applyProxy and applyGap
                 undef: false, proxy: false, gap: false, effects: null, apex: false,
                 heat: '', heatTable: 0, zoneTab: 'raw', zoneShow: true, zonePos: null,
@@ -2744,6 +2749,8 @@ function saveState(){
 const mounted = {};
 let seq = 0;
 const pose = new PoseDriver({ frame: world, onError: msg => noteError(msg) });
+// the bones the game simulates from <id>.chain.48 (render/chains.js), stepped after the pose in the render loop
+const chains = new Chains();
 const monSel = document.getElementById('monSel'), monFilter = document.getElementById('monFilter'),
       monListSel = document.getElementById('monList'), monClipSel = document.getElementById('monClip'),
       monGroupsEl = document.getElementById('monGroups'), monAbout = document.getElementById('monAbout'),
@@ -2935,8 +2942,9 @@ const rowGroups = e => ((e && e.meshGroups) || []).filter(g => g.shown > 0);
 // off -- the closed eyes, every broken (2xx) version, Zinogre's charged fur / back / glow, Astalos' charged eye, Gore
 // Magala's frenzy feelers, Velkhana's ice -- and its row can still switch it on. Saved views carry SPAWN_REV
 // (applySet). MH Rise: 2 since group 90 (the closed eyelids) opens off; 3 since Zinogre's charge glow (52) and charged
-// fur (51); 4 since the spawn state comes from PartsData (2026-12-06), so a view saved before drops its Parts rows.
-const SPAWN_REV = 4;
+// fur (51); 4 since the spawn state comes from PartsData (2026-12-06), so a view saved before drops its Parts rows;
+// 5 since Barroth, Jyuratodus, Almudron (mud) and Magma Almudron (lava) open coated (partsdata.py SPAWN_EXTRA).
+const SPAWN_REV = 5;
 function buildGroups(){
   const e = entry();
   monGroupsEl.innerHTML = '';
@@ -3054,6 +3062,7 @@ function applyEffects(){
   monFx.checked = effectsShown(e);
 }
 function clearMounts(){
+  chains.attach(null);                    // the physics chains (render/chains.js) let go of the old bones
   // give the materials and geometry back: a sweep steps through every monster in the game
   for (const k of Object.keys(mounted)){
     world.remove(mounted[k]); releaseMonster(mounted[k]); delete mounted[k];
@@ -3150,6 +3159,10 @@ async function mount(){
     lastInLoop.set(0, 0, 0);
     forgetTravel();
     world.add(main); mounted.main = main;
+    chains.attach(main, e);                // its physics chains: whiskers, fins, manes (render/chains.js)
+    chains.on = state.physics !== false;
+    document.getElementById('animPhysRow').hidden = !chains.list.length;
+    document.getElementById('animPhys').checked = chains.on;
     for (const [name, g] of extra){ world.add(g); mounted[name] = g; }
     applySize();
     // (after applySize: the offset is in scene metres, so it takes the size multiplier)
@@ -3835,7 +3848,9 @@ async function play(){
   // anchorXZ every frame, so the switch takes from the next frame on).
   await pose.play({ file: l.file, clip: c.clip, model: e.glb, clip3 },
                   { figure: 'monster', joints: e.joints || [],
-                    anchorXZ: true, groundLock: state.groundLock });
+                    anchorXZ: true, groundLock: state.groundLock,
+                    // the physics chains' moving bones (below each chain's top) are left out of the framing
+                    skip: new Set((e.chains || []).flatMap(c => c.b.slice(1))) });
   if (mine !== playSeq){ pose.stop(); return; }   // ...or won while the clip was being prepared
   pose.anchorXZ = state.anchor;
   // the new clip's first frame goes where the old clip's last drawn one was (THE WALK CARRIES OVER)
@@ -4013,6 +4028,7 @@ monClipSel.onchange = async () => { state.clip = monClipSel.value; await play();
 monTail.onchange = () => { state.tail = monTail.checked; applyPartState(); if (state.tail) placeParts(); saveState(); };
 document.getElementById('monAnchor').onchange = async e => { state.anchor = e.target.checked; await play(); saveState(); };
 document.getElementById('monGround').onchange = async e => { state.groundLock = e.target.checked; await play(); saveState(); };
+document.getElementById('animPhys').onchange = e => { state.physics = chains.on = e.target.checked; chains.reset(); saveState(); };
 document.getElementById('monUndef').onchange = e => { state.undef = e.target.checked; applyUndef(); saveState(); };
 // showing them redraws the parts first, since hiding only ever turned meshes off
 monFx.onchange = () => { state.effects = monFx.checked; applyPartState(); saveState(); };
@@ -4195,7 +4211,7 @@ document.querySelectorAll('.panel:not([data-keep-open]) > .panel-head').forEach(
 function applySet(o){
   if (!o || typeof o !== 'object') return;
   for (const k of ['id', 'list', 'clip']) if (typeof o[k] === 'string') state[k] = o[k];
-  for (const k of ['loop', 'tail', 'anchor', 'groundLock', 'undef', 'proxy', 'gap', 'zoneShow'])
+  for (const k of ['loop', 'tail', 'anchor', 'groundLock', 'undef', 'proxy', 'gap', 'zoneShow', 'physics'])
     if (typeof o[k] === 'boolean') state[k] = o[k];
   // the heat map is a damage-type NAME and a table index, not booleans
   if (typeof o.heat === 'string') state.heat = o.heat;
@@ -4266,6 +4282,7 @@ renderer.setAnimationLoop(() => {
   if (!booted || loadHold > 0) return;
   pose.step(poseRoots());
   if (carryLoop()) pose.step(poseRoots());   // a pass started over: the world group moved on, so lay the bones again
+  chains.step(pose.mixer ? pose.proxyBones : null, monsterFloorY());   // the bones the game simulates hang from the posed ones
   followTravel();                          // the orbit camera rides the monster's travel
   inLoopTravel(lastInLoop);
   updateDepthBias();
@@ -4281,7 +4298,7 @@ renderer.setAnimationLoop(() => {
 // ---- dev harness ---------------------------------------------------------------------------
 // window.__view exposes the viewer to a console or a test. __view.shot() renders one frame and POSTs the
 // PNG to dev/serve.py, which writes dev/shots/<run>/<name>.png; __view.sweep() shoots every monster.
-window.__view = { camera, controls, scene, world, renderer, frameAll, pose, state, MON, mounted,
+window.__view = { camera, controls, scene, world, renderer, frameAll, pose, chains, state, MON, mounted,
                   monsterMats, capture: captureHarness, clip: clipHarness, currentSet, applySet,
                   grid: { set: on => { floorGridOn = !!on; paintFloorGrid(); }, info: () => floorGrid.info() } };
 // The Camera, Lighting and Effects panels' hooks, in the MHGU Armor Viewer's shape, so a test can drive them the same

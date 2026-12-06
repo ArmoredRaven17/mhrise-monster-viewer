@@ -334,6 +334,12 @@ export async function loadMonster(rec, ctx){
       mat.wireframe = !!(ctx && ctx.wire);
       if (x.albedo && mat.userData.layer !== 'sphere') jobs.push(getTexture(x.albedo).then(t => { mat.map = t; mat.needsUpdate = true; }));
       if (x.normal && mat.userData.layer !== 'sphere') jobs.push(getTexture(x.normal, { linear: true }).then(t => { mat.normalMap = t; mat.needsUpdate = true; }));
+      // AN EYE THAT ONLY GLOWS (tools\convert.py extras.emi; Raven, 2026-12-06: "Rakna's eyes are not showing"): its
+      // albedo is near black and the eye is painted in the emissive map, so the map is drawn as the emissive, tinted
+      // by Emissive_Color. Emissive_Intensity (up to 6) is capped at 1: no bloom here, so more would only clip.
+      if (x.emi && x.emi.map && mat.emissive) jobs.push(getTexture(x.emi.map).then(t => {
+        mat.emissiveMap = t; mat.emissive.setRGB(...(x.emi.color || [1, 1, 1]));
+        mat.emissiveIntensity = Math.min(1, x.emi.intensity || 1); mat.needsUpdate = true; }));
       made.set(src, mat);
       allMats.push(mat); monsterMats.push(mat); mats.push(mat);
     }

@@ -220,12 +220,16 @@ export class PoseDriver {
     // Every one of the Palico's 66 guild-card poses is a single frame, so there is nothing
     // to walk -- sampling it 24 times would just measure t=0 over and over.
     const STEPS = clip.duration > 0.001 ? 24 : 1;
+    const skip = (opt && opt.skip) || null;
     let nMid = 0;
     for (let i = 0; i < STEPS; i++){
       this.mixer.setTime((i / STEPS) * clip.duration);
       this.anchorProxy();
       frameBox.makeEmpty();
-      this.proxyBones.forEach(n => {
+      this.proxyBones.forEach((n, gid) => {
+        // bones a physics chain moves (render/chains.js; opt.skip) stand at bind in the clip -- Amatsu's whiskers
+        // 29 m out to each side -- so they would stretch the frame to where the model never is
+        if (skip && skip.has(gid)) return;
         n.updateWorldMatrix(true, false);
         _v.setFromMatrixPosition(n.matrixWorld);
         this.bounds.expandByPoint(_v);

@@ -210,6 +210,12 @@ def repack(src_glb, jobs):
             png = os.path.join(folder, hair['map'].replace('/', os.sep))
             jobs.append((png, 'albedo'))
             pending.append((hair, 'map', (png, 'albedo')))
+        # an eye's glow map (tools\convert.py extras.emi: only eyes too dark to show without it): pooled like the albedo
+        emi = ex.get('emi')
+        if emi and emi.get('map'):
+            png = os.path.join(folder, emi['map'].replace('/', os.sep))
+            jobs.append((png, 'albedo'))
+            pending.append((emi, 'map', (png, 'albedo')))
         # an effect layer's grey maps (tools\convert.py extras.fx): pooled like the albedo, named in place
         fx = ex.get('fx')
         for slot in ('alpha', 'mask'):
@@ -260,6 +266,17 @@ def repack(src_glb, jobs):
            'bones': sum(1 for n in js['nodes'] if re.match(r'^\d+:\d+$', n.get('name', ''))),
            'verts': verts, 'tris': tris, 'meshes': len(js.get('meshes', [])),
            'materials': len(js.get('materials', [])), 'meshGroups': [groups[k] for k in sorted(groups)]}
+    # PHYSICS CHAINS (2026-12-06; Raven: "Amatsu has appendages that are straightened out to extreme lengths on its
+    # face"): the bones the game simulates (tools\chain.py -> chains.json, from <id>.chain.48) carry no motion tracks,
+    # so they used to stay at bind -- Amatsu's whiskers 29 m straight out. render/chains.js hangs them under the
+    # file's gravity / damping / spring / angle limits. b = bone ids top .. end (the top one follows the animation).
+    chp = os.path.join(folder, 'chains.json')
+    if os.path.exists(chp):
+        names = {n.get('name', '') for n in js.get('nodes', [])}
+        rec['chains'] = [{'b': c['bones'], 'g': c['gravity'], 'd': c['damping'], 'k': c['springForce'],
+                          'a': c['angleLimit'], 'gc': c['gravityCoef']}
+                         for c in json.load(open(chp, encoding='utf-8'))['chains']
+                         if all('%d:%d' % (i, i) in names for i in c['bones'])]
     return js, bin_, pending, rec
 
 
