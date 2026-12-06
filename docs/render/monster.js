@@ -223,6 +223,70 @@ export function setStateWeights(root, w){
   }
 }
 
+// ---- Rise effect layers ---------------------------------------------------------------------
+// A material on an effect master material (effect_*.mmtr; tools\convert.py extras.fx) has no albedo: an AlphaMap, a
+// DetailAlphaMap and a few parameters. Zinogre's charge glow (effect_shine_Alpha.mmtr, group 52) is the only one as of
+// 2026-12-06. Drawn as a plain material it was a wall of white cards over the back (Raven: "patches of fur appear
+// white"). Drawn here as an ADDITIVE layer: colour = EmitColor x Emissive_Intensity, strength = alpha map x the
+// detail mask, the mask's U wobbled by U_Distortion at speed_B and held above B_lowerlimit, the whole pulsing between
+// min and max at speed_A. READ: the maps and the parameter values (mdf2). NOT READ: the shader itself, so how the
+// game combines them (and the speeds' units) is a stand-in built from the parameter names.
+function effectLayer(src, fx, jobs){
+  const p = fx.params || {}, one = (k, d) => (p[k] ? p[k][0] : d);
+  const c = p.EmitColor || [1, 1, 1], k = one('Emissive_Intensity', 1);
+  const u = {
+    tMask: { value: null },
+    uFx: { value: new THREE.Vector4(one('speed_A', 1), one('speed_B', 1), one('U_Distortion', 0), one('B_lowerlimit', 0)) },
+    uRange: { value: new THREE.Vector2(one('min', 1), one('max', 1)) },
+    uTime: stateTime,
+  };
+  const mat = new THREE.MeshBasicMaterial({ name: src.name, color: new THREE.Color(c[0] * k, c[1] * k, c[2] * k),
+                                            transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+                                            side: THREE.DoubleSide });
+  mat.userData.layer = 'fx';
+  mat.userData.fx = fx;
+  jobs.push(getTexture(fx.alpha).then(t => { mat.map = t; mat.needsUpdate = true; }));
+  if (fx.mask) jobs.push(getTexture(fx.mask).then(t => { u.tMask.value = t; }));
+  mat.customProgramCacheKey = () => 'rise-fx-' + (fx.mask ? 'm' : '');
+  mat.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, u);
+    sh.fragmentShader = `uniform sampler2D tMask;
+uniform vec4 uFx;
+uniform vec2 uRange;
+uniform float uTime;
+` + sh.fragmentShader.replace('#include <map_fragment>', `
+  float fA = texture2D(map, vMapUv).r;
+  ${fx.mask ? `vec2 fUv = vMapUv + vec2(uFx.z * sin(uTime * uFx.y + vMapUv.y * 6.2832), 0.0);
+  float fM = max(uFx.w, texture2D(tMask, fUv).r);` : 'float fM = 1.0;'}
+  float fP = mix(uRange.x, uRange.y, 0.5 + 0.5 * sin(uTime * uFx.x));
+  diffuseColor.a *= fA * fM * fP;`);
+  };
+  return mat;
+}
+
+// ---- Rise fur colour ------------------------------------------------------------------------
+// A fur material's albedo is a grey strand atlas; its colour is HairBlendMap, sampled through the mesh's second UV set
+// (tools\convert.py extras.hair: the map, Hair_Blend, the atlas's mean brightness). Drawn here as the hair map's colour
+// times the strands' brightness relative to their mean (so the strand detail stays and the average is the hair
+// colour), mixed in by Hair_Blend. A stand-in: the game's fur shader (roots / tips, Fur_ColorBlend) is not read.
+// Before 2026-12-06 the fur drew in the grey atlas alone: white patches (Raven: "patches of fur appear white").
+function hairBlend(mat, hair, jobs){
+  const lin = c => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+  const u = { tHair: { value: null }, uHair: { value: new THREE.Vector2(hair.blend, Math.max(1e-3, lin(hair.strand || 0.5))) } };
+  jobs.push(getTexture(hair.map).then(t => { u.tHair.value = t; }));
+  mat.userData.hair = hair;
+  mat.customProgramCacheKey = () => 'rise-hair';
+  mat.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, u);
+    sh.vertexShader = '#ifndef USE_UV1\nattribute vec2 uv1;\n#endif\nvarying vec2 vHairUv;\n' +
+      sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vHairUv = uv1;');
+    sh.fragmentShader = 'uniform sampler2D tHair;\nuniform vec2 uHair;\nvarying vec2 vHairUv;\n' +
+      sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+  vec3 hCol = texture2D(tHair, vHairUv).rgb * clamp(diffuseColor.rgb / uHair.y, 0.0, 2.0);
+  diffuseColor.rgb = mix(diffuseColor.rgb, hCol, uHair.x);`);
+  };
+}
+
 // ---- the model ------------------------------------------------------------------------------
 // rec: a model record of monsters.json (the monster itself, or one of its `parts`). ctx: { wire }
 export async function loadMonster(rec, ctx){
@@ -259,10 +323,13 @@ export async function loadMonster(rec, ctx){
                              side: THREE.FrontSide });
         if (sphere) jobs.push(getTexture(x.sphere, { flipY: true }).then(t => { mat.matcap = t; mat.needsUpdate = true; }));
         mat.userData.layer = sphere ? 'sphere' : 'add';
+      } else if (x.fx && x.fx.alpha){
+        mat = effectLayer(src, x.fx, jobs);       // a Rise effect layer (above)
       } else {
         mat = src.clone();
         // a body material whose type's state blend is read (the slime, above); not on the overlay layers
         if (STATE_KIND[mrl.type] && mrl.cb && !mrl.blend && x.parts && x.blend) stateBlend(mat, x, jobs);
+        else if (x.hair && x.hair.map) hairBlend(mat, x.hair, jobs);   // Rise fur colour (above)
       }
       mat.wireframe = !!(ctx && ctx.wire);
       if (x.albedo && mat.userData.layer !== 'sphere') jobs.push(getTexture(x.albedo).then(t => { mat.map = t; mat.needsUpdate = true; }));

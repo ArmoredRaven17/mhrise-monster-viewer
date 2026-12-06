@@ -914,7 +914,9 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   // folder id, names are the game text's, shortened on the tile where long (`full` is the tooltip). A swatch whose
   // World monster is in Rise keeps it (15); the other 15 took the Rise large monster whose icon colour is nearest the
   // swatch (CIELAB distance over each icon's more colourful half, one optimal assignment, as the MHW app chose its
-  // own). Purple is again the loosest fit. The family default #1E2025 is "Forbidden" with the question mark, as in
+  // own). Purple is again the loosest fit. #67922E was Gold Rathian (kept from World) until Raven: "Find a different
+  // monster for the Gold Rathian theme, she's gold not green" (2026-12-06); Espinas took it (green scales, the most
+  // icon pixels near the swatch's hue among the unused large monsters). The family default #1E2025 is "Forbidden" with the question mark, as in
   // the MT Framework apps: Rise has no Fatalis (the MHW apps' choice for it).
   (function () {
     const THEMES = [
@@ -925,7 +927,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     { name: "Tigrex", hex: "#74631D", icon: "em032_00" },
     { name: "Rajang", hex: "#9C8328", icon: "em023_00" },
     { name: "Pukei-Pukei", hex: "#436713", icon: "em102_00" },
-    { name: "Gold Rathian", hex: "#67922E", icon: "em001_02" },
+    { name: "Espinas", hex: "#67922E", icon: "em136_00" },
     { name: "A. Zinogre", hex: "#0B570F", icon: "em057_07", full: "Apex Zinogre" },
     { name: "Rathian", hex: "#39993E", icon: "em001_00" },
     { name: "Basarios", hex: "#14503d", icon: "em004_00" },
@@ -2927,13 +2929,14 @@ function infoList(el, rows){
 // `cutFrom` appears beside the monster when that body group's row is switched off (applyPartState), and the
 // (hidden) Debug panel's Show the Severed Parts lays every piece out.
 const rowGroups = e => ((e && e.meshGroups) || []).filter(g => g.shown > 0);
-// SPAWN STATE (Raven, 2026-12-05: "ensure the parts that are on by default are the default state for the monster"):
-// monsters.json `spawnOff` / `spawnWhy` per group, from the model's mesh-part file (tools\mpi.py state 0; the build's
-// spawn_parts). A group the spawn state hides opens off -- Tobi-Kadachi's torn membranes, spikes and charged fur,
-// Bazelgeuse's bomb scales -- and its row can still switch it on. Saved views carry SPAWN_REV (applySet).
-// MH Rise: 2 since group 90 (the closed eyelids over the eyes, build_viewer.py eyelid_group) opens off, so a view
-// saved before then drops its Parts rows rather than keep the lids drawn over the eyes.
-const SPAWN_REV = 2;
+// SPAWN STATE (Raven, 2026-12-05 / 06: "ensure the parts we have on by default are the default state of each monster"):
+// monsters.json `spawnOff` / `spawnWhy` per group, from the game's PartsData file (tools\partsdata.py: every part at
+// variant 0, then face state 0, then part state 0; build_viewer.py spawn_parts). A group the spawn state hides opens
+// off -- the closed eyes, every broken (2xx) version, Zinogre's charged fur / back / glow, Astalos' charged eye, Gore
+// Magala's frenzy feelers, Velkhana's ice -- and its row can still switch it on. Saved views carry SPAWN_REV
+// (applySet). MH Rise: 2 since group 90 (the closed eyelids) opens off; 3 since Zinogre's charge glow (52) and charged
+// fur (51); 4 since the spawn state comes from PartsData (2026-12-06), so a view saved before drops its Parts rows.
+const SPAWN_REV = 4;
 function buildGroups(){
   const e = entry();
   monGroupsEl.innerHTML = '';

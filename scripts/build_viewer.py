@@ -38,6 +38,32 @@ ICON_PATH = 'gui/80_Texture/boss_icon/%s_IAM.tex.28'
 # em086_05_IAM; the only other Valstrax icons are em086_00 and em086_08 (Risen), and Rise has no plain Valstrax, so
 # em086_00 is taken as Crimson Glow's.
 ICON_ALIAS = {'em086_05': 'em086_00'}
+# SPAWN STATE (Raven, 2026-12-06: "ensure the parts we have on by default are the default state of each monster"):
+# the game's own, from the monster's PartsData file (tools\partsdata.py -> conv\monster\<id>\partsdata.json: every
+# part at variant 0, then face state 0, then part state 0, which resets the monster to its plain form). It replaced the
+# guesses that stood before (Zinogre's charged fur by its material parameters; it agrees with them) and also turns off
+# what they missed: every 2xx broken version with plain materials (Zinogre's cut-tail stump 206 ...), the mode forms
+# (Zinogre's charged back 106 and tail fur 108, Astalos' charged eye 2, Gore Magala's frenzy feelers, Rajang's golden
+# fur, Velkhana's and Goss Harag's ice, Lunagaron's ice ...). The 7 models without a PartsData file keep the rules
+# below it in repack(): the eyelid group and the effect layers off.
+def spawn_parts(key):
+    p = os.path.join(CONV, key, 'partsdata.json')
+    return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else None
+
+
+def spawn_why(pd, g):
+    """Why group g is off at spawn, from its part in the PartsData file."""
+    eyes = {int(i) for st in pd['faceStates'] for i in st['set']}   # the parts a face state sets
+    for i, part in enumerate(pd['parts']):
+        vs = [v for v, groups in enumerate(part['variants']) if g in groups]
+        if not vs:
+            continue
+        drawn = part['variants'][pd['spawnVariant'][i]] if pd['spawnVariant'][i] < len(part['variants']) else []
+        what = ('the closed eyes' if i in eyes else
+                'a broken version' if g >= 200 else 'another form of the part')
+        return ("off at spawn: %s (the game's spawn state, PartsData part %d: it draws %s at spawn, this group is "
+                'its variant %s)' % (what, i, drawn or 'nothing', '/'.join(map(str, vs))))
+    return "off at spawn: the game's spawn state (PartsData)"
 
 
 def webp(job):
@@ -178,6 +204,19 @@ def repack(src_glb, jobs):
             png = os.path.join(folder, imgs[texs[ref['index']]['source']]['uri'].replace('/', os.sep))
             jobs.append((png, slot))
             pending.append((ex, slot, (png, slot)))
+        # the fur's colour map (tools\convert.py extras.hair): pooled like the albedo, named in place
+        hair = ex.get('hair')
+        if hair and hair.get('map'):
+            png = os.path.join(folder, hair['map'].replace('/', os.sep))
+            jobs.append((png, 'albedo'))
+            pending.append((hair, 'map', (png, 'albedo')))
+        # an effect layer's grey maps (tools\convert.py extras.fx): pooled like the albedo, named in place
+        fx = ex.get('fx')
+        for slot in ('alpha', 'mask'):
+            if fx and fx.get(slot):
+                png = os.path.join(folder, fx[slot].replace('/', os.sep))
+                jobs.append((png, 'albedo'))
+                pending.append((fx, slot, (png, 'albedo')))
     for k in ('images', 'textures', 'samplers'):
         js.pop(k, None)
     scenes = js.get('scenes', [])
@@ -190,10 +229,30 @@ def repack(src_glb, jobs):
         g = groups.setdefault(x['group'], {'id': x['group'], 'meshes': 0, 'shown': 0})
         g['meshes'] += 1
         g['shown'] += 1 if x['flags'] & 2 else 0
-    lid = eyelid_group(js, os.path.join(folder, 'manifest.json'))
-    if lid in groups:
-        groups[lid]['spawnOff'] = True
-        groups[lid]['spawnWhy'] = 'off at spawn: it covers the eyes (taken as the closed eyelids)'
+    key = os.path.basename(folder)
+    pd = spawn_parts(key)
+    if pd:
+        for g in pd['spawnOff']:
+            if g in groups:
+                groups[g]['spawnOff'] = True
+                groups[g]['spawnWhy'] = spawn_why(pd, g)
+    else:
+        # no PartsData file (em131_00, ems029_00, ems038_00, ems092_00 / 01, ems095_00, ems096_00): the eyelid group
+        # and the effect layers open off
+        lid = eyelid_group(js, os.path.join(folder, 'manifest.json'))
+        if lid in groups:
+            groups[lid]['spawnOff'] = True
+            groups[lid]['spawnWhy'] = 'off at spawn: it covers the eyes (taken as the closed eyelids)'
+        mats = js.get('materials', [])
+        for nd in js.get('nodes', []):
+            x = nd.get('extras') or {}
+            if 'mesh' not in nd or x.get('group') not in groups:
+                continue
+            for p in js['meshes'][nd['mesh']]['primitives']:
+                fx = (mats[p['material']].get('extras') or {}).get('fx') if 'material' in p else None
+                if fx:
+                    groups[x['group']]['spawnOff'] = True
+                    groups[x['group']]['spawnWhy'] = 'off at spawn: an effect layer (%s)' % fx['mmtr']
     verts = sum(js['accessors'][p['attributes']['POSITION']]['count']
                 for m in js.get('meshes', []) for p in m['primitives'])
     tris = sum(js['accessors'][p['indices']]['count'] // 3 for m in js.get('meshes', []) for p in m['primitives'])

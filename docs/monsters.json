@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-05T23:18:16",
+ "generated": "2026-12-06T02:13:55",
  "_about": {
   "rom": "Models, skeletons, materials and textures are read from the PC game files (MH Rise with Sunbreak, re_chunk_000.pak + patch_001) by Rise-Extract\\tools: own KPKA pak, MESH, MDF2 and TEX readers. Model folders are enemy/<em|ems>NNN/VV/mod (file names found by their hashes).",
   "inferred": "Units are metres; the damage-overlay meshes are the ones whose material name contains \"damage\"; texture channels (NRRT / NRMR: normal X in A, Y in G; ALBD alpha is not opacity, the AlphaMap is, cut at the material's \"Nuki\"); the normal map green flip; \"@\" texture paths resolve to <path>.28.stm. bulk is a viewer construct: the area-weighted centroid of the spawn meshes, put at the grid centre. See Rise-Extract\\CLAUDE.md.",
@@ -2909,7 +2909,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -2939,27 +2939,37 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [104] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em001_00.glb",
@@ -7588,7 +7598,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -7618,27 +7628,37 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [104] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em001_02.glb",
@@ -12101,7 +12121,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -12131,27 +12151,37 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [104] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em001_07.glb",
@@ -16712,7 +16742,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -16742,27 +16772,37 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [104] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em002_00.glb",
@@ -22399,7 +22439,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -22429,27 +22469,37 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [104] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em002_02.glb",
@@ -27374,7 +27424,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -27404,27 +27454,37 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [104] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em002_07.glb",
@@ -31218,17 +31278,23 @@
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws nothing at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em003_00.glb",
@@ -34607,7 +34673,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -34632,22 +34698,30 @@
     {
      "id": 200,
      "meshes": 2,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 2,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [103] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em004_00.glb",
@@ -37956,7 +38030,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 4: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -37981,22 +38055,30 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 1: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [103] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em007_00.glb",
@@ -41789,7 +41871,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 4: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -41814,22 +41896,30 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 1: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [103] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em007_07.glb",
@@ -44412,22 +44502,30 @@
     {
      "id": 210,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [110] at spawn, this group is its variant 1)"
     },
     {
      "id": 211,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [111] at spawn, this group is its variant 1)"
     },
     {
      "id": 212,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 1: it draws [112] at spawn, this group is its variant 1)"
     },
     {
      "id": 213,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [113] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em019_00.glb",
@@ -46251,42 +46349,58 @@
     {
      "id": 104,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 105,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 2: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws [102] at spawn, this group is its variant 2)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 2: it draws [103] at spawn, this group is its variant 2)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws [102] at spawn, this group is its variant 3)"
     },
     {
      "id": 205,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 2: it draws [103] at spawn, this group is its variant 3)"
     },
     {
      "id": 206,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 207,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 7: it draws [101] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em020_00.glb",
@@ -48817,24 +48931,30 @@
     {
      "id": 3,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 8: it draws [1] at spawn, this group is its variant 2)"
     },
     {
      "id": 4,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 9: it draws [2] at spawn, this group is its variant 2)"
     },
     {
      "id": 5,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 7: it draws nothing at spawn, this group is its variant 2)"
     },
     {
      "id": 90,
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -48864,37 +48984,51 @@
     {
      "id": 200,
      "meshes": 3,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [104] at spawn, this group is its variant 1)"
     },
     {
      "id": 205,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [103] at spawn, this group is its variant 3)"
     },
     {
      "id": 206,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [104] at spawn, this group is its variant 3)"
     }
    ],
    "glb": "models/monsters/em023_00.glb",
@@ -52471,24 +52605,30 @@
     {
      "id": 3,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 8: it draws [1] at spawn, this group is its variant 2)"
     },
     {
      "id": 4,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 9: it draws [2] at spawn, this group is its variant 2)"
     },
     {
      "id": 5,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 7: it draws nothing at spawn, this group is its variant 2)"
     },
     {
      "id": 90,
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -52518,32 +52658,44 @@
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [104] at spawn, this group is its variant 1)"
     },
     {
      "id": 205,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [103] at spawn, this group is its variant 3)"
     },
     {
      "id": 206,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [104] at spawn, this group is its variant 3)"
     }
    ],
    "glb": "models/monsters/em023_05.glb",
@@ -57526,7 +57678,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 4: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -57546,17 +57698,23 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 1: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [102] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em024_00.glb",
@@ -62981,7 +63139,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 4: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -63001,17 +63159,23 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 1: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [102] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em024_08.glb",
@@ -67191,7 +67355,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws [95] at spawn, this group is its variant 1)"
     },
     {
      "id": 95,
@@ -67216,17 +67380,23 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [102] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em025_00.glb",
@@ -71968,7 +72138,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws [95] at spawn, this group is its variant 1)"
     },
     {
      "id": 95,
@@ -71993,17 +72163,23 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [102] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em025_08.glb",
@@ -76948,7 +77124,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 5: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -76968,17 +77144,23 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [102] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em027_00.glb",
@@ -82179,7 +82361,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 5: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -82199,17 +82381,23 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [102] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em027_08.glb",
@@ -86918,7 +87106,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 4: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -86943,22 +87131,30 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 1: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [103] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em032_00.glb",
@@ -91725,7 +91921,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -91750,22 +91946,30 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [103] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em037_00.glb",
@@ -97054,7 +97258,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -97079,22 +97283,30 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [103] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em037_02.glb",
@@ -101265,7 +101477,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 4: it draws [91] at spawn, this group is its variant 1)"
     },
     {
      "id": 91,
@@ -101295,22 +101507,30 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 1: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [104] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em042_00.glb",
@@ -104243,7 +104463,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 6: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -104273,27 +104493,37 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 1: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [104] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em044_00.glb",
@@ -106778,7 +107008,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -106798,17 +107028,23 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [102] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em047_00.glb",
@@ -108907,7 +109143,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 103,
@@ -108917,7 +109153,9 @@
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [103] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em054_00.glb",
@@ -111857,19 +112095,23 @@
     {
      "id": 51,
      "meshes": 2,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 1: it draws [50] at spawn, this group is its variant 1)"
     },
     {
      "id": 52,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 1: it draws [50] at spawn, this group is its variant 1)"
     },
     {
      "id": 90,
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 2: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -111904,7 +112146,9 @@
     {
      "id": 106,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 9: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 107,
@@ -111914,7 +112158,9 @@
     {
      "id": 108,
      "meshes": 2,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 11: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 109,
@@ -111924,42 +112170,58 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [100] at spawn, this group is its variant 2)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [101] at spawn, this group is its variant 2)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 8: it draws [102] at spawn, this group is its variant 3)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [103] at spawn, this group is its variant 2)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [104] at spawn, this group is its variant 2)"
     },
     {
      "id": 205,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 13: it draws [105] at spawn, this group is its variant 2)"
     },
     {
      "id": 206,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 9: it draws nothing at spawn, this group is its variant 2)"
     },
     {
      "id": 207,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 7: it draws nothing at spawn, this group is its variant 2)"
     }
    ],
    "glb": "models/monsters/em057_00.glb",
@@ -115741,19 +116003,23 @@
     {
      "id": 51,
      "meshes": 2,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 1: it draws [50] at spawn, this group is its variant 1)"
     },
     {
      "id": 52,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 1: it draws [50] at spawn, this group is its variant 1)"
     },
     {
      "id": 90,
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 2: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -115788,7 +116054,9 @@
     {
      "id": 106,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 9: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 107,
@@ -115798,7 +116066,9 @@
     {
      "id": 108,
      "meshes": 2,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 11: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 109,
@@ -115808,42 +116078,58 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [100] at spawn, this group is its variant 2)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [101] at spawn, this group is its variant 2)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 8: it draws [102] at spawn, this group is its variant 3)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [103] at spawn, this group is its variant 2)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [104] at spawn, this group is its variant 2)"
     },
     {
      "id": 205,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 13: it draws [105] at spawn, this group is its variant 2)"
     },
     {
      "id": 206,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 9: it draws nothing at spawn, this group is its variant 2)"
     },
     {
      "id": 207,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 7: it draws nothing at spawn, this group is its variant 2)"
     }
    ],
    "glb": "models/monsters/em057_07.glb",
@@ -118966,7 +119252,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -119001,32 +119287,44 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [104] at spawn, this group is its variant 1)"
     },
     {
      "id": 205,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 7: it draws [105] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em058_00.glb",
@@ -122562,7 +122860,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws [95] at spawn, this group is its variant 1)"
     },
     {
      "id": 95,
@@ -122572,7 +122870,9 @@
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [0] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em059_00.glb",
@@ -125061,7 +125361,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 101,
@@ -125076,12 +125376,16 @@
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [101, 102] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [101, 102] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em060_00.glb",
@@ -127590,7 +127894,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 101,
@@ -127605,12 +127909,16 @@
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [101, 102] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [101, 102] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em060_07.glb",
@@ -130001,7 +130309,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 101,
@@ -130011,7 +130319,9 @@
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [101] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em061_00.glb",
@@ -132284,7 +132594,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 101,
@@ -132294,7 +132604,9 @@
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [101] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em062_00.glb",
@@ -135980,12 +136292,16 @@
     {
      "id": 2,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 6: it draws [1] at spawn, this group is its variant 2)"
     },
     {
      "id": 10,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 9: it draws nothing at spawn, this group is its variant 2)"
     },
     {
      "id": 100,
@@ -136000,7 +136316,9 @@
     {
      "id": 102,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 7: it draws [101] at spawn, this group is its variant 2)"
     },
     {
      "id": 103,
@@ -136020,42 +136338,58 @@
     {
      "id": 110,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 8: it draws nothing at spawn, this group is its variant 2)"
     },
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 7: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 7: it draws [101] at spawn, this group is its variant 3)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [104] at spawn, this group is its variant 1)"
     },
     {
      "id": 205,
      "meshes": 5,
-     "shown": 4
+     "shown": 4,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [105] at spawn, this group is its variant 1)"
     },
     {
      "id": 210,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 8: it draws nothing at spawn, this group is its variant 3)"
     }
    ],
    "glb": "models/monsters/em071_00.glb",
@@ -141653,12 +141987,16 @@
     {
      "id": 2,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 6: it draws [1] at spawn, this group is its variant 2)"
     },
     {
      "id": 10,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 9: it draws nothing at spawn, this group is its variant 2)"
     },
     {
      "id": 100,
@@ -141673,7 +142011,9 @@
     {
      "id": 102,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 7: it draws [101] at spawn, this group is its variant 2)"
     },
     {
      "id": 103,
@@ -141703,52 +142043,72 @@
     {
      "id": 110,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 8: it draws nothing at spawn, this group is its variant 2)"
     },
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 7: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 7: it draws [101] at spawn, this group is its variant 3)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [104] at spawn, this group is its variant 1)"
     },
     {
      "id": 205,
      "meshes": 5,
-     "shown": 4
+     "shown": 4,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [105] at spawn, this group is its variant 1)"
     },
     {
      "id": 206,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 10: it draws [106] at spawn, this group is its variant 1)"
     },
     {
      "id": 207,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 11: it draws [107] at spawn, this group is its variant 1)"
     },
     {
      "id": 210,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 8: it draws nothing at spawn, this group is its variant 3)"
     }
    ],
    "glb": "models/monsters/em071_05.glb",
@@ -146223,7 +146583,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -146253,27 +146613,37 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [104] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em072_00.glb",
@@ -151112,7 +151482,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -151142,27 +151512,37 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [104] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em072_08.glb",
@@ -155773,37 +156153,51 @@
     {
      "id": 1,
      "meshes": 2,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 2: it draws [11] at spawn, this group is its variant 1)"
     },
     {
      "id": 2,
      "meshes": 2,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 3: it draws [12] at spawn, this group is its variant 1)"
     },
     {
      "id": 3,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 4: it draws [13] at spawn, this group is its variant 1)"
     },
     {
      "id": 4,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 5: it draws [14] at spawn, this group is its variant 1)"
     },
     {
      "id": 5,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 6: it draws [15] at spawn, this group is its variant 1)"
     },
     {
      "id": 6,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 7: it draws [16] at spawn, this group is its variant 1)"
     },
     {
      "id": 7,
      "meshes": 3,
-     "shown": 3
+     "shown": 3,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 26: it draws [17] at spawn, this group is its variant 1)"
     },
     {
      "id": 11,
@@ -155845,7 +156239,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -155880,32 +156274,44 @@
     {
      "id": 110,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 13: it draws [120] at spawn, this group is its variant 1)"
     },
     {
      "id": 111,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 8: it draws [121] at spawn, this group is its variant 1)"
     },
     {
      "id": 113,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 9: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 114,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 10: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 115,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 11: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 116,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 12: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 120,
@@ -155920,92 +156326,128 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 25: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 20: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 21: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 22: it draws [104] at spawn, this group is its variant 1)"
     },
     {
      "id": 205,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 23: it draws [105] at spawn, this group is its variant 1)"
     },
     {
      "id": 206,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 24: it draws [106] at spawn, this group is its variant 1)"
     },
     {
      "id": 210,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 13: it draws [120] at spawn, this group is its variant 3)"
     },
     {
      "id": 211,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 8: it draws [121] at spawn, this group is its variant 3)"
     },
     {
      "id": 213,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 9: it draws nothing at spawn, this group is its variant 3)"
     },
     {
      "id": 214,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 10: it draws nothing at spawn, this group is its variant 3)"
     },
     {
      "id": 215,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 11: it draws nothing at spawn, this group is its variant 3)"
     },
     {
      "id": 216,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 12: it draws nothing at spawn, this group is its variant 3)"
     },
     {
      "id": 220,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 13: it draws [120] at spawn, this group is its variant 2)"
     },
     {
      "id": 221,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 8: it draws [121] at spawn, this group is its variant 2)"
     },
     {
      "id": 223,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 9: it draws nothing at spawn, this group is its variant 2)"
     },
     {
      "id": 224,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 10: it draws nothing at spawn, this group is its variant 2)"
     },
     {
      "id": 225,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 11: it draws nothing at spawn, this group is its variant 2)"
     },
     {
      "id": 226,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 12: it draws nothing at spawn, this group is its variant 2)"
     }
    ],
    "glb": "models/monsters/em077_00.glb",
@@ -160833,14 +161275,16 @@
     {
      "id": 2,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 7: it draws [1] at spawn, this group is its variant 1)"
     },
     {
      "id": 90,
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -160870,27 +161314,37 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 2,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 2,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [104] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em081_00.glb",
@@ -165402,14 +165856,16 @@
     {
      "id": 51,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 2: it draws [50] at spawn, this group is its variant 1)"
     },
     {
      "id": 90,
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -165444,37 +165900,51 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [100] at spawn, this group is its variant 2)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [101] at spawn, this group is its variant 2)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [101] at spawn, this group is its variant 3)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [103] at spawn, this group is its variant 2)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [104] at spawn, this group is its variant 2)"
     },
     {
      "id": 205,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 7: it draws [105] at spawn, this group is its variant 2)"
     },
     {
      "id": 206,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 8: it draws [106] at spawn, this group is its variant 2)"
     }
    ],
    "glb": "models/monsters/em082_00.glb",
@@ -170864,14 +171334,16 @@
     {
      "id": 51,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 2: it draws [50] at spawn, this group is its variant 1)"
     },
     {
      "id": 90,
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -170906,37 +171378,51 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [100] at spawn, this group is its variant 2)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [101] at spawn, this group is its variant 2)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [101] at spawn, this group is its variant 3)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [103] at spawn, this group is its variant 2)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [104] at spawn, this group is its variant 2)"
     },
     {
      "id": 205,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 7: it draws [105] at spawn, this group is its variant 2)"
     },
     {
      "id": 206,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 8: it draws [106] at spawn, this group is its variant 2)"
     }
    ],
    "glb": "models/monsters/em082_02.glb",
@@ -175658,14 +176144,16 @@
     {
      "id": 51,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 2: it draws [50] at spawn, this group is its variant 1)"
     },
     {
      "id": 90,
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -175700,37 +176188,51 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [100] at spawn, this group is its variant 2)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [101] at spawn, this group is its variant 2)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [101] at spawn, this group is its variant 3)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [103] at spawn, this group is its variant 2)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [104] at spawn, this group is its variant 2)"
     },
     {
      "id": 205,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 7: it draws [105] at spawn, this group is its variant 2)"
     },
     {
      "id": 206,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 8: it draws [106] at spawn, this group is its variant 2)"
     }
    ],
    "glb": "models/monsters/em082_07.glb",
@@ -179909,7 +180411,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -179949,47 +180451,65 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 9: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 12: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 2,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 2,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [104] at spawn, this group is its variant 1)"
     },
     {
      "id": 205,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 7: it draws [105] at spawn, this group is its variant 1)"
     },
     {
      "id": 206,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 8: it draws [106] at spawn, this group is its variant 1)"
     },
     {
      "id": 207,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 10: it draws [107] at spawn, this group is its variant 1)"
     },
     {
      "id": 208,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 11: it draws nothing at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em086_05.glb",
@@ -183974,7 +184494,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -184014,47 +184534,65 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 9: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 12: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 2,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 2,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [104] at spawn, this group is its variant 1)"
     },
     {
      "id": 205,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 7: it draws [105] at spawn, this group is its variant 1)"
     },
     {
      "id": 206,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 8: it draws [106] at spawn, this group is its variant 1)"
     },
     {
      "id": 207,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 10: it draws [107] at spawn, this group is its variant 1)"
     },
     {
      "id": 208,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 11: it draws nothing at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em086_08.glb",
@@ -188590,14 +189128,16 @@
     {
      "id": 2,
      "meshes": 2,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 2: it draws [1] at spawn, this group is its variant 1)"
     },
     {
      "id": 90,
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -188627,37 +189167,51 @@
     {
      "id": 105,
      "meshes": 2,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 7: it draws [104] at spawn, this group is its variant 3)"
     },
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 7: it draws [104] at spawn, this group is its variant 0)"
     },
     {
      "id": 205,
      "meshes": 2,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 7: it draws [104] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em089_00.glb",
@@ -194217,14 +194771,16 @@
     {
      "id": 2,
      "meshes": 2,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 2: it draws [1] at spawn, this group is its variant 1)"
     },
     {
      "id": 90,
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -194254,37 +194810,51 @@
     {
      "id": 105,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 7: it draws [104] at spawn, this group is its variant 3)"
     },
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 2,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 3,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 3,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 2,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 7: it draws [104] at spawn, this group is its variant 0)"
     },
     {
      "id": 205,
      "meshes": 2,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 7: it draws [104] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em089_05.glb",
@@ -198457,7 +199027,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -198482,22 +199052,30 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [103] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em090_00.glb",
@@ -203894,7 +204472,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -203919,22 +204497,30 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [103] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em090_01.glb",
@@ -208293,7 +208879,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -208313,27 +208899,37 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws nothing at spawn, this group is its variant 2)"
     }
    ],
    "glb": "models/monsters/em091_00.glb",
@@ -212929,7 +213525,9 @@
     {
      "id": 2,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 3: it draws [1] at spawn, this group is its variant 1)"
     },
     {
      "id": 3,
@@ -212941,7 +213539,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 101,
@@ -212971,47 +213569,65 @@
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 8: it draws [102] at spawn, this group is its variant 2)"
     },
     {
      "id": 203,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [104] at spawn, this group is its variant 1)"
     },
     {
      "id": 205,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 7: it draws [105] at spawn, this group is its variant 1)"
     },
     {
      "id": 206,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 10: it draws nothing at spawn, this group is its variant 2)"
     },
     {
      "id": 207,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 9: it draws nothing at spawn, this group is its variant 3)"
     },
     {
      "id": 208,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 11: it draws nothing at spawn, this group is its variant 2)"
     },
     {
      "id": 209,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 11: it draws nothing at spawn, this group is its variant 3)"
     }
    ],
    "glb": "models/monsters/em092_00.glb",
@@ -217207,27 +217823,37 @@
     {
      "id": 203,
      "meshes": 2,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [104] at spawn, this group is its variant 1)"
     },
     {
      "id": 205,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [105] at spawn, this group is its variant 1)"
     },
     {
      "id": 206,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [106] at spawn, this group is its variant 1)"
     },
     {
      "id": 207,
      "meshes": 2,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [107] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em093_00.glb",
@@ -222269,27 +222895,37 @@
     {
      "id": 203,
      "meshes": 2,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [104] at spawn, this group is its variant 1)"
     },
     {
      "id": 205,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [105] at spawn, this group is its variant 1)"
     },
     {
      "id": 206,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [106] at spawn, this group is its variant 1)"
     },
     {
      "id": 207,
      "meshes": 2,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [107] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em093_01.glb",
@@ -225982,62 +226618,86 @@
     {
      "id": 203,
      "meshes": 2,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 4,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [104] at spawn, this group is its variant 1)"
     },
     {
      "id": 205,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [105] at spawn, this group is its variant 1)"
     },
     {
      "id": 206,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [105] at spawn, this group is its variant 1)"
     },
     {
      "id": 207,
      "meshes": 3,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 7: it draws [107] at spawn, this group is its variant 2)"
     },
     {
      "id": 208,
      "meshes": 3,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [106] at spawn, this group is its variant 2)"
     },
     {
      "id": 209,
      "meshes": 3,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 9: it draws [108] at spawn, this group is its variant 2)"
     },
     {
      "id": 210,
      "meshes": 3,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 8: it draws [109] at spawn, this group is its variant 2)"
     },
     {
      "id": 211,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 8: it draws [109] at spawn, this group is its variant 1)"
     },
     {
      "id": 212,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 9: it draws [108] at spawn, this group is its variant 1)"
     },
     {
      "id": 213,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 7: it draws [107] at spawn, this group is its variant 1)"
     },
     {
      "id": 214,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [106] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em094_00.glb",
@@ -229458,62 +230118,86 @@
     {
      "id": 203,
      "meshes": 2,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 4,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [104] at spawn, this group is its variant 1)"
     },
     {
      "id": 205,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [105] at spawn, this group is its variant 1)"
     },
     {
      "id": 206,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [105] at spawn, this group is its variant 1)"
     },
     {
      "id": 207,
      "meshes": 3,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 7: it draws [107] at spawn, this group is its variant 2)"
     },
     {
      "id": 208,
      "meshes": 3,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [106] at spawn, this group is its variant 2)"
     },
     {
      "id": 209,
      "meshes": 3,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 9: it draws [108] at spawn, this group is its variant 2)"
     },
     {
      "id": 210,
      "meshes": 3,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 8: it draws [109] at spawn, this group is its variant 2)"
     },
     {
      "id": 211,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 8: it draws [109] at spawn, this group is its variant 1)"
     },
     {
      "id": 212,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 9: it draws [108] at spawn, this group is its variant 1)"
     },
     {
      "id": 213,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 7: it draws [107] at spawn, this group is its variant 1)"
     },
     {
      "id": 214,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [106] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em094_01.glb",
@@ -233939,7 +234623,9 @@
     {
      "id": 4,
      "meshes": 2,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 3: it draws nothing at spawn, this group is its variant 2)"
     },
     {
      "id": 5,
@@ -233956,7 +234642,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -234011,52 +234697,72 @@
     {
      "id": 110,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 16: it draws nothing at spawn, this group is its variant 0)"
     },
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 10: it draws [100] at spawn, this group is its variant 3)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 7: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 8: it draws [104] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 9: it draws [105] at spawn, this group is its variant 1)"
     },
     {
      "id": 205,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 15: it draws [106] at spawn, this group is its variant 1)"
     },
     {
      "id": 206,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 12: it draws [6, 107] at spawn, this group is its variant 1)"
     },
     {
      "id": 207,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [3, 5] at spawn, this group is its variant 1)"
     },
     {
      "id": 208,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 13: it draws [108] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em095_00.glb",
@@ -239375,12 +240081,16 @@
     {
      "id": 1,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 4: it draws nothing at spawn, this group is its variant 0)"
     },
     {
      "id": 2,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 11: it draws nothing at spawn, this group is its variant 0)"
     },
     {
      "id": 3,
@@ -239390,7 +240100,9 @@
     {
      "id": 4,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 5: it draws [9] at spawn, this group is its variant 2)"
     },
     {
      "id": 5,
@@ -239400,7 +240112,9 @@
     {
      "id": 6,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 17: it draws [7] at spawn, this group is its variant 0)"
     },
     {
      "id": 7,
@@ -239410,7 +240124,9 @@
     {
      "id": 8,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 16: it draws [5] at spawn, this group is its variant 0)"
     },
     {
      "id": 9,
@@ -239422,7 +240138,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -239437,7 +240153,9 @@
     {
      "id": 102,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 3: it draws nothing at spawn, this group is its variant 0)"
     },
     {
      "id": 103,
@@ -239457,12 +240175,16 @@
     {
      "id": 106,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 9: it draws [108, 112] at spawn, this group is its variant 0)"
     },
     {
      "id": 107,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 9: it draws [108, 112] at spawn, this group is its variant 0)"
     },
     {
      "id": 108,
@@ -239472,7 +240194,9 @@
     {
      "id": 109,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 11: it draws nothing at spawn, this group is its variant 0)"
     },
     {
      "id": 110,
@@ -239497,62 +240221,86 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 8: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 12: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 13: it draws [104] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 14: it draws [105] at spawn, this group is its variant 1)"
     },
     {
      "id": 205,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 206,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 10: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 207,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 9: it draws [108, 112] at spawn, this group is its variant 3)"
     },
     {
      "id": 208,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 10: it draws nothing at spawn, this group is its variant 3)"
     },
     {
      "id": 209,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 15: it draws [111] at spawn, this group is its variant 3)"
     },
     {
      "id": 210,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 7: it draws [110] at spawn, this group is its variant 3)"
     },
     {
      "id": 211,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 9: it draws [108, 112] at spawn, this group is its variant 1)"
     },
     {
      "id": 212,
@@ -243146,79 +243894,107 @@
     {
      "id": 70,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 2: it draws [50, 106] at spawn, this group is its variant 2)"
     },
     {
      "id": 71,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 3: it draws [51, 105] at spawn, this group is its variant 2)"
     },
     {
      "id": 72,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 4: it draws [52] at spawn, this group is its variant 2)"
     },
     {
      "id": 73,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 5: it draws [53, 107] at spawn, this group is its variant 2)"
     },
     {
      "id": 74,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 6: it draws [54] at spawn, this group is its variant 2)"
     },
     {
      "id": 75,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 7: it draws [55] at spawn, this group is its variant 2)"
     },
     {
      "id": 76,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 8: it draws [56, 109] at spawn, this group is its variant 2)"
     },
     {
      "id": 77,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 9: it draws [57, 110] at spawn, this group is its variant 2)"
     },
     {
      "id": 78,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 10: it draws [58, 108] at spawn, this group is its variant 2)"
     },
     {
      "id": 79,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 12: it draws [60] at spawn, this group is its variant 2)"
     },
     {
      "id": 80,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 11: it draws [59] at spawn, this group is its variant 2)"
     },
     {
      "id": 81,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 13: it draws [61] at spawn, this group is its variant 2)"
     },
     {
      "id": 82,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 14: it draws [62, 112] at spawn, this group is its variant 2)"
     },
     {
      "id": 83,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 15: it draws [63, 111] at spawn, this group is its variant 2)"
     },
     {
      "id": 90,
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws [91] at spawn, this group is its variant 1)"
     },
     {
      "id": 91,
@@ -243293,212 +244069,296 @@
     {
      "id": 150,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 2: it draws [50, 106] at spawn, this group is its variant 2)"
     },
     {
      "id": 151,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 3: it draws [51, 105] at spawn, this group is its variant 2)"
     },
     {
      "id": 152,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 5: it draws [53, 107] at spawn, this group is its variant 2)"
     },
     {
      "id": 153,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 8: it draws [56, 109] at spawn, this group is its variant 2)"
     },
     {
      "id": 154,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 9: it draws [57, 110] at spawn, this group is its variant 2)"
     },
     {
      "id": 155,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 10: it draws [58, 108] at spawn, this group is its variant 2)"
     },
     {
      "id": 156,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 14: it draws [62, 112] at spawn, this group is its variant 2)"
     },
     {
      "id": 157,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 15: it draws [63, 111] at spawn, this group is its variant 2)"
     },
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 16: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 17: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 18: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 19: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 20: it draws [104] at spawn, this group is its variant 1)"
     },
     {
      "id": 205,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [51, 105] at spawn, this group is its variant 1)"
     },
     {
      "id": 206,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [50, 106] at spawn, this group is its variant 1)"
     },
     {
      "id": 207,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [53, 107] at spawn, this group is its variant 1)"
     },
     {
      "id": 208,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 10: it draws [58, 108] at spawn, this group is its variant 1)"
     },
     {
      "id": 209,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 8: it draws [56, 109] at spawn, this group is its variant 1)"
     },
     {
      "id": 210,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 9: it draws [57, 110] at spawn, this group is its variant 1)"
     },
     {
      "id": 211,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 15: it draws [63, 111] at spawn, this group is its variant 1)"
     },
     {
      "id": 212,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 14: it draws [62, 112] at spawn, this group is its variant 1)"
     },
     {
      "id": 213,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 13: it draws [61] at spawn, this group is its variant 1)"
     },
     {
      "id": 214,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [52] at spawn, this group is its variant 1)"
     },
     {
      "id": 215,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 7: it draws [55] at spawn, this group is its variant 1)"
     },
     {
      "id": 216,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [54] at spawn, this group is its variant 1)"
     },
     {
      "id": 217,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 21: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 218,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 12: it draws [60] at spawn, this group is its variant 1)"
     },
     {
      "id": 219,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 11: it draws [59] at spawn, this group is its variant 1)"
     },
     {
      "id": 230,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [50, 106] at spawn, this group is its variant 3)"
     },
     {
      "id": 231,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [51, 105] at spawn, this group is its variant 3)"
     },
     {
      "id": 232,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [52] at spawn, this group is its variant 3)"
     },
     {
      "id": 233,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [53, 107] at spawn, this group is its variant 3)"
     },
     {
      "id": 234,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [54] at spawn, this group is its variant 3)"
     },
     {
      "id": 235,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 7: it draws [55] at spawn, this group is its variant 3)"
     },
     {
      "id": 236,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 10: it draws [58, 108] at spawn, this group is its variant 3)"
     },
     {
      "id": 237,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 8: it draws [56, 109] at spawn, this group is its variant 3)"
     },
     {
      "id": 238,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 9: it draws [57, 110] at spawn, this group is its variant 3)"
     },
     {
      "id": 239,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 15: it draws [63, 111] at spawn, this group is its variant 3)"
     },
     {
      "id": 240,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 14: it draws [62, 112] at spawn, this group is its variant 3)"
     },
     {
      "id": 241,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 13: it draws [61] at spawn, this group is its variant 3)"
     },
     {
      "id": 242,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 12: it draws [60] at spawn, this group is its variant 3)"
     },
     {
      "id": 243,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 11: it draws [59] at spawn, this group is its variant 3)"
     }
    ],
    "glb": "models/monsters/em096_00.glb",
@@ -247988,59 +248848,79 @@
     {
      "id": 50,
      "meshes": 2,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 9: it draws nothing at spawn, this group is its variant 0)"
     },
     {
      "id": 51,
      "meshes": 2,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 8: it draws nothing at spawn, this group is its variant 0)"
     },
     {
      "id": 52,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 6: it draws nothing at spawn, this group is its variant 0)"
     },
     {
      "id": 53,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 3: it draws nothing at spawn, this group is its variant 0)"
     },
     {
      "id": 54,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 5: it draws nothing at spawn, this group is its variant 0)"
     },
     {
      "id": 55,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 2: it draws nothing at spawn, this group is its variant 0)"
     },
     {
      "id": 56,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 6: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 57,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 3: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 58,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 5: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 59,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 2: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 90,
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 103,
@@ -248075,32 +248955,44 @@
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 10: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 11: it draws [104] at spawn, this group is its variant 1)"
     },
     {
      "id": 205,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 12: it draws [105] at spawn, this group is its variant 1)"
     },
     {
      "id": 206,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 13: it draws [106] at spawn, this group is its variant 1)"
     },
     {
      "id": 207,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 14: it draws [107] at spawn, this group is its variant 1)"
     },
     {
      "id": 208,
      "meshes": 3,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 15: it draws [108] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em097_00.glb",
@@ -251008,7 +251900,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -251023,12 +251915,16 @@
     {
      "id": 200,
      "meshes": 3,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 3,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [101] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em098_00.glb",
@@ -253813,7 +254709,9 @@
     {
      "id": 1,
      "meshes": 2,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 2: it draws [2] at spawn, this group is its variant 2)"
     },
     {
      "id": 2,
@@ -253825,7 +254723,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -253855,42 +254753,58 @@
     {
      "id": 200,
      "meshes": 2,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 11: it draws [100] at spawn, this group is its variant 3)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 8: it draws [101] at spawn, this group is its variant 3)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 9: it draws [102] at spawn, this group is its variant 3)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 10: it draws [103] at spawn, this group is its variant 3)"
     },
     {
      "id": 204,
      "meshes": 2,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 12: it draws [104] at spawn, this group is its variant 3)"
     },
     {
      "id": 205,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 13: it draws nothing at spawn, this group is its variant 3)"
     },
     {
      "id": 206,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 14: it draws nothing at spawn, this group is its variant 3)"
     },
     {
      "id": 207,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 15: it draws nothing at spawn, this group is its variant 3)"
     }
    ],
    "glb": "models/monsters/em099_00.glb",
@@ -257742,7 +258656,9 @@
     {
      "id": 2,
      "meshes": 3,
-     "shown": 3
+     "shown": 3,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 7: it draws nothing at spawn, this group is its variant 3)"
     },
     {
      "id": 3,
@@ -257752,19 +258668,23 @@
     {
      "id": 4,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws [3] at spawn, this group is its variant 1)"
     },
     {
      "id": 5,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws [3] at spawn, this group is its variant 2)"
     },
     {
      "id": 90,
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 6: it draws [95] at spawn, this group is its variant 1)"
     },
     {
      "id": 95,
@@ -257779,12 +258699,16 @@
     {
      "id": 101,
      "meshes": 2,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 8: it draws nothing at spawn, this group is its variant 2)"
     },
     {
      "id": 102,
      "meshes": 2,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 8: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 105,
@@ -257804,27 +258728,37 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [100] at spawn, this group is its variant 0)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 9: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 205,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [105] at spawn, this group is its variant 1)"
     },
     {
      "id": 206,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [106] at spawn, this group is its variant 1)"
     },
     {
      "id": 207,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [107] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em100_00.glb",
@@ -262143,17 +263077,23 @@
     {
      "id": 3,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 1: it draws [2] at spawn, this group is its variant 1)"
     },
     {
      "id": 4,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 2: it draws [1] at spawn, this group is its variant 1)"
     },
     {
      "id": 5,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 1: it draws [2] at spawn, this group is its variant 2)"
     },
     {
      "id": 6,
@@ -262163,14 +263103,16 @@
     {
      "id": 7,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 4: it draws [6] at spawn, this group is its variant 2)"
     },
     {
      "id": 90,
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 3: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -262200,27 +263142,37 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 7: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 8: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 9: it draws [104] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em102_00.glb",
@@ -266273,7 +267225,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 101,
@@ -266288,12 +267240,16 @@
     {
      "id": 201,
      "meshes": 2,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 2,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [102] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em107_00.glb",
@@ -269266,27 +270222,37 @@
     {
      "id": 201,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 1: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 3,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 205,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws nothing at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em108_00.glb",
@@ -272468,12 +273434,16 @@
     {
      "id": 2,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 2: it draws [1] at spawn, this group is its variant 1)"
     },
     {
      "id": 3,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 2: it draws [1] at spawn, this group is its variant 2)"
     },
     {
      "id": 4,
@@ -272488,14 +273458,16 @@
     {
      "id": 10,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 8: it draws [5] at spawn, this group is its variant 2)"
     },
     {
      "id": 90,
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 101,
@@ -272515,22 +273487,30 @@
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 7: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [104] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em109_00.glb",
@@ -276695,7 +277675,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -276765,27 +277745,37 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [104] at spawn, this group is its variant 1)"
     },
     {
      "id": 205,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 7: it draws [105] at spawn, this group is its variant 1)"
     },
     {
      "id": 206,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 8: it draws [106] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em118_00.glb",
@@ -281740,7 +282730,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -281810,27 +282800,37 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [104] at spawn, this group is its variant 1)"
     },
     {
      "id": 205,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 7: it draws [105] at spawn, this group is its variant 1)"
     },
     {
      "id": 206,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 8: it draws [106] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em118_05.glb",
@@ -286695,39 +287695,51 @@
     {
      "id": 1,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 2: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 2,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 3: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 3,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 4: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 4,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 5: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 5,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 6: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 6,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 7: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 90,
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -286747,17 +287759,23 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 10: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 2,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 8: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 2,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 9: it draws [102] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em124_00.glb",
@@ -293385,7 +294403,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 0)"
     },
     {
      "id": 100,
@@ -293420,32 +294438,44 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 2,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [104, 105] at spawn, this group is its variant 1)"
     },
     {
      "id": 205,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [104, 105] at spawn, this group is its variant 1)"
     },
     {
      "id": 206,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [106] at spawn, this group is its variant 1)"
     },
     {
      "id": 207,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [107] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em132_00.glb",
@@ -301668,12 +302698,16 @@
     {
      "id": 1,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 5: it draws nothing at spawn, this group is its variant 0)"
     },
     {
      "id": 2,
      "meshes": 3,
-     "shown": 3
+     "shown": 3,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 11: it draws nothing at spawn, this group is its variant 0)"
     },
     {
      "id": 10,
@@ -301688,19 +302722,23 @@
     {
      "id": 12,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 8: it draws [10] at spawn, this group is its variant 1)"
     },
     {
      "id": 13,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 7: it draws [11] at spawn, this group is its variant 1)"
     },
     {
      "id": 90,
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 0)"
     },
     {
      "id": 100,
@@ -301735,52 +302773,72 @@
     {
      "id": 112,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 10: it draws [110] at spawn, this group is its variant 1)"
     },
     {
      "id": 113,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 9: it draws [111] at spawn, this group is its variant 1)"
     },
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [103] at spawn, this group is its variant 1)"
     },
     {
      "id": 206,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [106] at spawn, this group is its variant 1)"
     },
     {
      "id": 207,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [107] at spawn, this group is its variant 1)"
     },
     {
      "id": 210,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 10: it draws [110] at spawn, this group is its variant 4)"
     },
     {
      "id": 211,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 9: it draws [111] at spawn, this group is its variant 4)"
     },
     {
      "id": 212,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 10: it draws [110] at spawn, this group is its variant 3)"
     },
     {
      "id": 213,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 9: it draws [111] at spawn, this group is its variant 3)"
     }
    ],
    "glb": "models/monsters/em132_05.glb",
@@ -306414,22 +307472,30 @@
     {
      "id": 2,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws [1] at spawn, this group is its variant 1)"
     },
     {
      "id": 3,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws [1] at spawn, this group is its variant 2)"
     },
     {
      "id": 4,
      "meshes": 2,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 3: it draws [6] at spawn, this group is its variant 2)"
     },
     {
      "id": 5,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 13: it draws nothing at spawn, this group is its variant 2)"
     },
     {
      "id": 6,
@@ -306439,7 +307505,9 @@
     {
      "id": 7,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 3: it draws [6] at spawn, this group is its variant 2)"
     },
     {
      "id": 8,
@@ -306449,44 +307517,58 @@
     {
      "id": 9,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 12: it draws [8] at spawn, this group is its variant 1)"
     },
     {
      "id": 10,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 12: it draws [8] at spawn, this group is its variant 2)"
     },
     {
      "id": 11,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 3: it draws [6] at spawn, this group is its variant 2)"
     },
     {
      "id": 12,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 2: it draws nothing at spawn, this group is its variant 2)"
     },
     {
      "id": 13,
      "meshes": 2,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 3: it draws [6] at spawn, this group is its variant 2)"
     },
     {
      "id": 14,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 2: it draws nothing at spawn, this group is its variant 2)"
     },
     {
      "id": 15,
      "meshes": 2,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 15: it draws nothing at spawn, this group is its variant 2)"
     },
     {
      "id": 90,
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 4: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -306506,7 +307588,9 @@
     {
      "id": 106,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 8: it draws [104] at spawn, this group is its variant 2)"
     },
     {
      "id": 107,
@@ -306531,77 +307615,107 @@
     {
      "id": 111,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 10: it draws [109] at spawn, this group is its variant 1)"
     },
     {
      "id": 112,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 11: it draws [110] at spawn, this group is its variant 1)"
     },
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 7: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 13: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 9: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 14: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 8: it draws [104] at spawn, this group is its variant 1)"
     },
     {
      "id": 205,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 14: it draws nothing at spawn, this group is its variant 3)"
     },
     {
      "id": 206,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 8: it draws [104] at spawn, this group is its variant 3)"
     },
     {
      "id": 207,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [107] at spawn, this group is its variant 1)"
     },
     {
      "id": 208,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [108] at spawn, this group is its variant 1)"
     },
     {
      "id": 209,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 10: it draws [109] at spawn, this group is its variant 3)"
     },
     {
      "id": 210,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 11: it draws [110] at spawn, this group is its variant 3)"
     },
     {
      "id": 211,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 10: it draws [109] at spawn, this group is its variant 4)"
     },
     {
      "id": 212,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 11: it draws [110] at spawn, this group is its variant 4)"
     }
    ],
    "glb": "models/monsters/em133_00.glb",
@@ -309420,24 +310534,30 @@
     {
      "id": 61,
      "meshes": 2,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 6: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 62,
      "meshes": 2,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 7: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 73,
      "meshes": 2,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 8: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 90,
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -309462,22 +310582,30 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [103] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em134_00.glb",
@@ -312650,7 +313778,9 @@
     {
      "id": 5,
      "meshes": 2,
-     "shown": 2
+     "shown": 2,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 10: it draws nothing at spawn, this group is its variant 0)"
     },
     {
      "id": 100,
@@ -312700,27 +313830,37 @@
     {
      "id": 200,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [106] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [107] at spawn, this group is its variant 1)"
     },
     {
      "id": 204,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 6: it draws [102] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em135_00.glb",
@@ -317601,7 +318741,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -317626,22 +318766,30 @@
     {
      "id": 200,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [103] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em136_00.glb",
@@ -322468,7 +323616,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     },
     {
      "id": 100,
@@ -322493,22 +323641,30 @@
     {
      "id": 200,
      "meshes": 2,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 2: it draws [100] at spawn, this group is its variant 1)"
     },
     {
      "id": 201,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 3: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 202,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 4: it draws [102] at spawn, this group is its variant 1)"
     },
     {
      "id": 203,
      "meshes": 1,
-     "shown": 0
+     "shown": 0,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: a broken version (the game's spawn state, PartsData part 5: it draws [103] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/em136_01.glb",
@@ -324560,19 +325716,23 @@
     {
      "id": 2,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 1: it draws [1] at spawn, this group is its variant 1)"
     },
     {
      "id": 10,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 1: it draws [1] at spawn, this group is its variant 2)"
     },
     {
      "id": 90,
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 2: it draws nothing at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/ems003_00.glb",
@@ -325820,19 +326980,23 @@
     {
      "id": 2,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 1: it draws [1] at spawn, this group is its variant 1)"
     },
     {
      "id": 10,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 1: it draws [1] at spawn, this group is its variant 2)"
     },
     {
      "id": 90,
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 2: it draws nothing at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/ems003_05.glb",
@@ -326636,7 +327800,9 @@
     {
      "id": 2,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws [1] at spawn, this group is its variant 1)"
     },
     {
      "id": 10,
@@ -327361,7 +328527,9 @@
     {
      "id": 2,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws [1] at spawn, this group is its variant 1)"
     },
     {
      "id": 10,
@@ -331897,7 +333065,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws [1] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/ems009_00.glb",
@@ -333052,7 +334220,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/ems013_00.glb",
@@ -334158,7 +335326,9 @@
     {
      "id": 2,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 2: it draws [1] at spawn, this group is its variant 3)"
     }
    ],
    "glb": "models/monsters/ems014_00.glb",
@@ -335365,7 +336535,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/ems016_00.glb",
@@ -336878,7 +338048,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/ems019_00.glb",
@@ -340347,7 +341517,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/ems025_00.glb",
@@ -341125,7 +342295,9 @@
     {
      "id": 2,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws [1] at spawn, this group is its variant 1)"
     },
     {
      "id": 10,
@@ -341842,7 +343014,9 @@
     {
      "id": 2,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws [1] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/ems027_00.glb",
@@ -343839,7 +345013,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/ems034_00.glb",
@@ -345120,7 +346294,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/ems035_00.glb",
@@ -346603,7 +347777,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/ems036_00.glb",
@@ -348360,7 +349534,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/ems039_00.glb",
@@ -349637,7 +350811,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/ems040_00.glb",
@@ -350862,7 +352036,9 @@
     {
      "id": 1,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/ems041_00.glb",
@@ -351899,7 +353075,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/ems042_00.glb",
@@ -353112,7 +354288,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/ems043_00.glb",
@@ -354570,7 +355746,9 @@
     {
      "id": 2,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 2: it draws [1] at spawn, this group is its variant 1)"
     },
     {
      "id": 101,
@@ -354585,12 +355763,16 @@
     {
      "id": 103,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws [101] at spawn, this group is its variant 1)"
     },
     {
      "id": 104,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 3: it draws [102] at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/ems044_00.glb",
@@ -355927,7 +357109,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/ems049_00.glb",
@@ -357368,7 +358550,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/ems051_00.glb",
@@ -358779,7 +359961,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/ems051_05.glb",
@@ -360000,7 +361182,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/ems090_00.glb",
@@ -361562,7 +362744,7 @@
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws [91] at spawn, this group is its variant 1)"
     },
     {
      "id": 91,
@@ -364412,7 +365594,9 @@
     {
      "id": 1,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/ems093_00.glb",
@@ -365964,14 +367148,16 @@
     {
      "id": 2,
      "meshes": 1,
-     "shown": 1
+     "shown": 1,
+     "spawnOff": true,
+     "spawnWhy": "off at spawn: another form of the part (the game's spawn state, PartsData part 2: it draws [1] at spawn, this group is its variant 1)"
     },
     {
      "id": 90,
      "meshes": 1,
      "shown": 1,
      "spawnOff": true,
-     "spawnWhy": "off at spawn: it covers the eyes (taken as the closed eyelids)"
+     "spawnWhy": "off at spawn: the closed eyes (the game's spawn state, PartsData part 1: it draws nothing at spawn, this group is its variant 1)"
     }
    ],
    "glb": "models/monsters/ems094_00.glb",
