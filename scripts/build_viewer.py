@@ -216,6 +216,13 @@ def repack(src_glb, jobs):
             png = os.path.join(folder, emi['map'].replace('/', os.sep))
             jobs.append((png, 'albedo'))
             pending.append((emi, 'map', (png, 'albedo')))
+        # the glow layers' maps (tools\convert.py extras.glow: colour maps, masks, the pulse's flow map): the same
+        for ly in (ex.get('glow') or {}).get('layers', []):
+            for k in ('map', 'mask', 'flow'):
+                if ly.get(k):
+                    png = os.path.join(folder, ly[k].replace('/', os.sep))
+                    jobs.append((png, 'albedo'))
+                    pending.append((ly, k, (png, 'albedo')))
         # Risen Valstrax's state mask (tools\convert.py extras.over: R recoloured skin, G highlights, B vents): pooled
         # like the albedo; the page reads it as data, not colour
         over = ex.get('over')
@@ -223,6 +230,10 @@ def repack(src_glb, jobs):
             png = os.path.join(folder, over['mask'].replace('/', os.sep))
             jobs.append((png, 'albedo'))
             pending.append((over, 'mask', (png, 'albedo')))
+        if over and over.get('mask2'):                      # Risen Teostra's second mask (tints), the same
+            png = os.path.join(folder, over['mask2'].replace('/', os.sep))
+            jobs.append((png, 'albedo'))
+            pending.append((over, 'mask2', (png, 'albedo')))
         # Valstrax's burn mask (tools\convert.py extras.burn: R the body's regions, G the wing blades): the same
         burn = ex.get('burn')
         if burn and burn.get('mask'):
@@ -284,6 +295,9 @@ def repack(src_glb, jobs):
     # so they used to stay at bind -- Amatsu's whiskers 29 m straight out. render/chains.js hangs them under the
     # file's gravity / damping / spring / angle limits. b = bone ids top .. end (the top one follows the animation);
     # r = per bone, the rest rotation a clip authors for it (chain.py's REST SHAPE) or null, only when some bone has one.
+    # q = per bone, the limit cone's direction (chain.py's LIMIT DIRECTION): a rotation of the X axis, in the bone's bind
+    # frame; null for a hinge (angleMode 2: with the X axis read as a cone's centre, 156 of 335 hinge links bind far
+    # outside their own limit, 33 of 1,388 cones do) and for mode 3.
     # GLOW STATES (2026-12-06; Raven: "Crimson Glow I believe has more glow effects in addition to what we have now"):
     # the groups of played material parameters a material carries besides its resting ones (tools\matanim.py groups ->
     # tools\convert.py extras.anim.states). The page's Parts panel lists them; n = the label, g = the group ids
@@ -295,15 +309,69 @@ def repack(src_glb, jobs):
     if gids:
         named = GLOW_STATES.get(os.path.basename(folder))
         rec['glow'] = ([{'n': n, 'g': g} for n, g in named if all(x in gids for x in g)] if named
-                       else [{'n': 'State %d' % g, 'g': [g]} for g in gids])
+                       else [{'n': glow_label(g, js.get('materials', [])), 'g': [g]} for g in gids])
     chp = os.path.join(folder, 'chains.json')
     if os.path.exists(chp):
         names = {n.get('name', '') for n in js.get('nodes', [])}
+        cj = json.load(open(chp, encoding='utf-8'))
         rec['chains'] = [dict({'b': c['bones'], 'g': c['gravity'], 'd': c['damping'], 'k': c['springForce'],
-                               'a': c['angleLimit'], 'gc': c['gravityCoef']}, **({'r': c['rest']} if c.get('rest') else {}))
-                         for c in json.load(open(chp, encoding='utf-8'))['chains']
+                               'a': c['angleLimit'], 'gc': c['gravityCoef']}, **({'r': c['rest']} if c.get('rest') else {}),
+                              **({'q': [d if m in (1, 4) else None for d, m in zip(c['limitDir'], c['angleMode'])]}
+                                 if c.get('limitDir') else {}))
+                         for c in cj['chains']
                          if all('%d:%d' % (i, i) in names for i in c['bones'])]
+        # the links between chains (tools\chain.py's LINKS; Somnacanth's fins alone): each names its two chains by
+        # their END bone, then [skipA, skipB, shrink, expand]
+        if cj.get('links'):
+            rec['chainLinks'] = [[cj['chains'][k['a']]['bones'][-1], cj['chains'][k['b']]['bones'][-1],
+                                  k['skipA'], k['skipB'], k['shrink'], k['expand']] for k in cj['links']]
     return js, bin_, pending, rec
+
+
+# a played parameter in a state's label, in plain words, the ones that say most first (glow_label)
+GLOW_WORDS = {'Emissive_Intensity': 'glow', 'DetailEmissive_Intensity': 'glow', 'Emissivechange_intensity': 'glow',
+              'EMI_MSK1_intensity': 'glow', 'EmissiveMaps_Intensity': 'bomb glow',
+              'Emissive_Intensity_R': 'glow, region R', 'Emissive_Intensity_G': 'glow, region G',
+              'Emissive_Intensity_B': 'glow, region B', 'R_EmissiveMask': 'mask R glow', 'G_EmissiveMask': 'mask G glow',
+              'B_EmissiveMask': 'mask B glow', 'A_EmissiveMask': 'mask A glow', 'emiIntensity_sp': 'glow 1',
+              'emiIntensity_sp2': 'glow 2', 'useUpperBody_intensity': 'upper body heat', 'useTail_intensity': 'tail heat',
+              'toLv2': 'bomb level 2', 'toLv3': 'bomb level 3', 'emiColor_intensity': 'Risen glow',
+              'EmissiveMask_intensity': 'mask glow', 'DetailEmissiveColorMap_brightness': 'brightness',
+              'EmissiveOFF': 'glow on', 'futi_val': 'Risen edge', 'Emissive_speed': 'pulse speed',
+              'BaseColorParam': 'body tint', 'changeDetailEmiColor': 'glow colour', 'Emissive_Color': 'glow colour'}
+
+
+def glow_label(gid, mats):
+    """A glow state with no name in GLOW_STATES: "State <id>: <parameter> <range while on>", from its own tracks -- the
+    loop's range, or the whole range of a state that plays once (2026-12-06; Raven: "Review other monsters for for glow
+    effects", "And implement their behaviors": 40-odd models gained states, and a bare number says nothing). The
+    widest-ranging scalar parameters are named, at most two; the files do not say what starts a group."""
+    seen, once = {}, True
+    for mat in mats:
+        st = ((mat.get('extras') or {}).get('anim') or {}).get('states', {}).get(str(gid))
+        once = once and not (st and st.get('loop'))
+        for ph in ('loop', 'in', 'out') if st else ():
+            for p, tr in st.get(ph, {}).items():
+                vs = [k[1] for k in tr['keys']]
+                if p in seen.get('_ph', {}) and seen['_ph'][p] != ph:
+                    continue
+                seen.setdefault('_ph', {})[p] = ph
+                if isinstance(vs[0], list):
+                    seen.setdefault(p, None)
+                else:
+                    # a state with no loop plays once and holds its end: its whole range says more than the end
+                    lo, hi = (min(vs), max(vs)) if ph == 'loop' or not st.get('loop') else (vs[-1], vs[-1])
+                    old = seen.get(p)
+                    seen[p] = (min(lo, old[0]), max(hi, old[1])) if old else (lo, hi)
+    seen.pop('_ph', None)
+    order = list(GLOW_WORDS)
+    num = sorted(((p, r) for p, r in seen.items() if r),
+                 key=lambda x: (order.index(x[0]) if x[0] in order else len(order), -x[1][1]))
+    bits = ['%s %s' % (GLOW_WORDS.get(p, p), '%.3g' % r[0] if r[0] == r[1] else '%.3g - %.3g' % r) for p, r in num[:2]]
+    rest = len(seen) - len(bits)
+    if not bits:
+        bits, rest = [GLOW_WORDS.get(p, p) for p in sorted(seen)[:2]], len(seen) - min(len(seen), 2)
+    return 'State %d: %s%s%s' % (gid, ', '.join(bits), ' + %d more' % rest if rest > 0 else '', ', once' if once and seen else '')
 
 
 # Labels for the glow states (see `glow` above). INFERRED, per group, from what it plays (tools\matanim.py <id>):
@@ -319,6 +387,31 @@ GLOW_STATES = {
     'em086_08': [('Risen burst (16 + 17)', [16, 17]), ('Risen, between (20 + 21)', [20, 21]),
                  ('Risen fading (22 + 23)', [22, 23]), ('Burn (3)', [3]), ('Burn, burst (11)', [11]),
                  ('Burn cooling (12)', [12]), ('Chest charged (2)', [2]), ('Glow off (4)', [4])],
+    # The other Risen elders (2026-12-06; Raven: "Look over the Risen monsters since they should added effects").
+    # Named from what each group plays, as above; "Risen burst" = the one that plays the body to white, the mask's
+    # glows to red / orange at their highest strength and the rim to red, over a 426-frame `in` (440 on Shagaru).
+    #   Risen Kushala    8: BaseColorParam > white, emiColor_G red (0.91 0.15 0.03), Emissive_Intensity 0.4 - 1.8
+    #                    2: emiColor_G purple (0.46 0.38 0.56), the rim wider (futi_val 0.1 - 0.4)   9: a 400-frame glow
+    #   Risen Chameleos  25: as Kushala's 8, Emissive_Intensity 0.3 - 0.6   26: the rim magenta (0.97 0.18 0.91),
+    #                    emiColor_B lilac   27: emiColor_intensity 0 > 0.6, once   4: the wings' Emissive_Intensity
+    #   Risen Teostra    kinds 6 + 7 are the two halves of one state (colours + strengths), as Valstrax's 5 + 2:
+    #                    14 + 15 the second mask's tints to gold / orange, 20 + 21 to orange-red with the mane's glow
+    #                    crimson; 22 + 23 and 24 + 25 the same two with a 200-frame `in`. Kind 3 (2 = 3, 12 = 13:
+    #                    the same tracks twice) shifts the tints and the rim toward red; kind 5 (16 - 19) is four
+    #                    levels of Emissive_Intensity; 4 a 400-frame glow.
+    #   Risen Shagaru    11: BaseColorParam > white, emiColor_G red, emiColor_B gold, the detail glow on
+    #                    10: BaseColorParam > warm white, emiColor_G lavender   8: the detail glow alone (0.25)
+    #                    9: emiColor_G / _B rising over 610 frames, once
+    'em024_08': [('Risen burst, red (8)', [8]), ('Purple glow (2)', [2]), ('Brief glow (9)', [9])],
+    'em025_08': [('Risen burst, red (25)', [25]), ('Magenta rim (26)', [26]), ('Glow rising, once (27)', [27]),
+                 ('Wing glow (4)', [4])],
+    'em027_08': [('Risen burst, orange (14 + 15)', [14, 15]), ('Risen burst, red (20 + 21)', [20, 21]),
+                 ('Risen burst, orange, quick (22 + 23)', [22, 23]), ('Risen burst, red, quick (24 + 25)', [24, 25]),
+                 ('Heated colours (2)', [2]), ('Heated colours, redder (12)', [12]),
+                 ('Flame glow, faint (18)', [18]), ('Flame glow, low (16)', [16]), ('Flame glow, medium (19)', [19]),
+                 ('Flame glow, high (17)', [17]), ('Brief glow (4)', [4])],
+    'em072_08': [('Risen burst, red and gold (11)', [11]), ('Lavender glow (10)', [10]), ('Detail glow (8)', [8]),
+                 ('Glow rising, once (9)', [9])],
 }
 
 

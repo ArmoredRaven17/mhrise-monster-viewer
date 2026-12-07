@@ -329,19 +329,29 @@ const PLAYED = {
   R_ALBRGHchange_Intensity: (m, v) => { const u = gu(m, 'uBurn'); if (u) u.value.x = v; },
   G_ALBRGHchange_Intensity: (m, v) => { const u = gu(m, 'uBurn'); if (u) u.value.y = v; },
   ALBRGHchange_Emi_Color: (m, v) => set3(gu(m, 'uBurnEmi'), v),
+  // the Risen elders (2026-12-06): Kushala plays the dark skin's colour; Teostra the three tints of its second mask
+  color_R: (m, v) => { const u = gu(m, 'uColR'); if (u) u.value.set(lin1(v[0]), lin1(v[1]), lin1(v[2])); },
+  color_Mask2_R: (m, v) => { const u = gu(m, 'uM2R'); if (u) u.value.set(lin1(v[0]), lin1(v[1]), lin1(v[2])); },
+  color_Mask2_G: (m, v) => { const u = gu(m, 'uM2G'); if (u) u.value.set(lin1(v[0]), lin1(v[1]), lin1(v[2])); },
+  color_Mask2_B: (m, v) => { const u = gu(m, 'uM2B'); if (u) u.value.set(lin1(v[0]), lin1(v[1]), lin1(v[2])); },
 };
 // what a parameter holds when nothing plays it: the material file's own value
 function animSetup(mat, x){
   const an = x.anim, o = x.over || {}, b = x.burn || {};
   const names = new Set(Object.keys(an.tracks || {}));
   for (const g in (an.states || {})) for (const ph in an.states[g]) for (const p in an.states[g][ph]) names.add(p);
+  const gp = (x.glow && x.glow.params) || {};   // a glow layer's parameters (glowLayer below): played by name
   mat.userData.anim = an;
-  mat.userData.animParams = [...names].filter(p => PLAYED[p]);
+  mat.userData.animParams = [...names].filter(p => PLAYED[p] || p in gp);
   mat.userData.animDef = {
+    ...gp,
     EmissiveChange_intensity: x.emi ? (x.emi.intensity || 0) : 0,
     BaseColorParam: [mat.color.r, mat.color.g, mat.color.b, 1],
     emiColor_G: o.emiG || [0, 0, 0], emiColor_B: o.emiB || [0, 0, 0], emiColor_intensity: o.emiK || 0,
     color_R_futi: o.futiColor || [0, 0, 0], futi_val: o.futi === undefined ? 1 : o.futi,
+    color_R: o.colorR || [0, 0, 0],
+    color_Mask2_R: (o.m2 && o.m2[0]) || [1, 1, 1], color_Mask2_G: (o.m2 && o.m2[1]) || [1, 1, 1],
+    color_Mask2_B: (o.m2 && o.m2[2]) || [1, 1, 1],
     R_ALBRGHchange_Intensity: b.r || 0, G_ALBRGHchange_Intensity: b.g || 0, ALBRGHchange_Emi_Color: b.emi || [0, 0, 0],
   };
 }
@@ -356,6 +366,7 @@ function playMaterialParams(t){
     const an = m.userData.anim;
     if (!an) continue;
     const fps = an.fps || 60;
+    let dirty = false;
     for (const p of m.userData.animParams){
       let tr = an.tracks && an.tracks[p], frame = t * fps, hold = false;
       for (const on of glowOn){
@@ -369,8 +380,16 @@ function playMaterialParams(t){
         else if (loopP){ tr = loopP; frame = Math.max(0, f - n); hold = false; }
         else { tr = inP; frame = n; hold = true; }
       }
-      PLAYED[p](m, tr ? keyAt(tr, frame, hold) : m.userData.animDef[p]);
+      const v = tr ? keyAt(tr, frame, hold) : m.userData.animDef[p];
+      if (PLAYED[p]) PLAYED[p](m, v);
+      const gv = m.userData.glowVals;
+      if (gv && p in gv){
+        if (typeof gv[p] === 'number') gv[p] = typeof v === 'number' ? v : v[0];
+        else if (typeof v !== 'number'){ gv[p][0] = v[0]; gv[p][1] = v[1]; gv[p][2] = v[2]; if (gv[p].length > 3 && v.length > 3) gv[p][3] = v[3]; }
+        dirty = true;
+      }
     }
+    if (dirty) applyGlow(m);
   }
 }
 
@@ -400,10 +419,82 @@ function playMaterialParams(t){
 // COLOURS: color_R, color_R_futi and ALBRGHchange_Color are taken as display colours and linearised (INFERRED: the
 // files store them as bytes / 255; raw, color_R drew the blades as mid-grey slabs, and the edge a pale lavender
 // where the file's colour is a deep purple). emiColor_G / _B and ALBRGHchange_Emi_Color are used as they are.
+//
+// GLOW LAYERS (extras.glow; tools/convert.py glow_layers, which lists the rules and what is not drawn). Raven,
+// 2026-12-06: "Review other monsters for for glow effects", "And implement their behaviors". A layer adds
+//     map.rgb x mask.channel x colour x (the product of its `kp` parameters) x pulse
+// to the emissive. Its parameters start at the material file's values (extras.glow.params) and are PLAYED like any
+// other (playMaterialParams -> glowVals -> applyGlow), so the resting tracks and the glow states drive them.
+// THE PULSE (a layer with `flow`, a DetailEmissiveMap -- its R is one soft band across the map, its G a ramp along
+// each UV island, READ): the band is looked up at u = G x Emissive_Tile + time x Emissive_speed, so the pulse runs
+// along each piece; DetailEmissive_dark_Intensity is the floor between pulses. INFERRED, like every rule here: the
+// master materials are not read.
+// glowGain: one strength for all of them, TUNED by eye -- the game's exposure and bloom are not this page's. At 1
+// most resting glows sat under the page's lighting (Magma Almudron's stripes at 0.15 barely showed).
+export const glowGain = { value: 3 };
+function applyGlow(mat){
+  const g = mat.userData.glow, gv = mat.userData.glowVals;
+  if (!g || !g.layers) return;
+  g.layers.forEach((l, i) => {
+    let k = 1;
+    for (const p of l.kp) k *= p[0] === '!' ? 1 - (gv[p.slice(1)] || 0) : (gv[p] || 0);
+    k = Math.max(k, 0);
+    const c = l.cp ? gv[l.cp] : null;
+    g.u['uGk' + i].value.set(k * (c ? c[0] : 1), k * (c ? c[1] : 1), k * (c ? c[2] : 1));
+    if (l.fp) g.u['uGf' + i].value.set(gv[l.fp[0]], gv[l.fp[1]], Math.min(Math.max(gv[l.fp[2]], 0), 1));
+    if (l.cc){ const q = gv[l.cc]; g.u['uGc' + i].value.set(q[0], q[1], q[2], Math.min(Math.max(q[3], 0), 1)); }
+  });
+}
 function glowLayer(mat, x, jobs){
   const over = x.over && x.over.mask ? x.over : null, burn = x.burn && x.burn.mask ? x.burn : null;
+  const layers = x.glow && x.glow.layers && x.glow.layers.length ? x.glow.layers : null;
   const lin = c => c.map(v => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
   const u = {};
+  let gHead = '', gBody = '', gKey = '';
+  if (layers){
+    const samp = new Map();                       // one sampler per file, shared by the layers that bind it
+    const tex = (file, linear) => {
+      const key = file + (linear ? '#l' : '');
+      if (!samp.has(key)){
+        const n = 'tG' + samp.size;
+        samp.set(key, n); u[n] = { value: null }; gHead += `uniform sampler2D ${n};\n`;
+        jobs.push(getTexture(file, linear ? { linear: true } : undefined).then(t => { u[n].value = t; }));
+      }
+      return samp.get(key);
+    };
+    layers.forEach((l, i) => {
+      u['uGk' + i] = { value: new THREE.Vector3() };
+      gHead += `uniform vec3 uGk${i};\n`;
+      let src = `vec3 g = uGk${i};`;
+      // `cc` (Gaismagorm's changeDetailEmiColor): the map's glow changes to a played colour by that colour's alpha
+      if (l.map && l.cc){
+        u['uGc' + i] = { value: new THREE.Vector4(1, 1, 1, 0) };
+        gHead += `uniform vec4 uGc${i};\n`;
+        src += ` vec3 gm = texture2D(${tex(l.map, !!l.lin)}, vMapUv).rgb; g *= mix(gm, max(gm.r, max(gm.g, gm.b)) * uGc${i}.rgb, uGc${i}.a);`;
+      } else
+      if (l.map) src += ` g *= texture2D(${tex(l.map, !!l.lin)}, vMapUv).rgb;`;
+      if (l.mask) src += ` g *= texture2D(${tex(l.mask, true)}, vMapUv).${'rgb'[l.mc | 0]};`;
+      if (l.flow){
+        const f = tex(l.flow, true);
+        u['uGf' + i] = { value: new THREE.Vector3(1, 0, 0) };
+        gHead += `uniform vec3 uGf${i};\n`;
+        src += ` g *= mix(uGf${i}.z, 1.0, texture2D(${f}, vec2(texture2D(${f}, vMapUv).g * uGf${i}.x + uGlowT * uGf${i}.y, vMapUv.y)).r);`;
+      }
+      gBody += `\n  { ${src} gSum += g; }`;
+      gKey += '|' + (l.map ? 'm' + samp.get(l.map + (l.lin ? '#l' : '')) : '') + (l.mask ? 'k' + samp.get(l.mask + '#l') + (l.mc | 0) : '') + (l.flow ? 'f' + samp.get(l.flow + '#l') : '') + (l.cc ? 'c' : '');
+    });
+    // THE CEILING (TUNED, a display choice: the game's tone map is not read): the states drive some glows far past
+    // what this page can show -- Gaismagorm's crystals to 6 - 12 x their map, which clipped to one flat pink. Up to
+    // 0.5 the summed glow is untouched; above, its brightest channel bends toward 1 and the hue is kept.
+    gBody = '\n  vec3 gSum = vec3(0.0);' + gBody + `
+  gSum *= uGlowGain;
+  float gMax = max(gSum.r, max(gSum.g, gSum.b));
+  if (gMax > 0.5) gSum *= (0.5 + 0.5 * (1.0 - exp((0.5 - gMax) / 0.5))) / gMax;
+  totalEmissiveRadiance += gSum;`;
+    gHead += 'uniform float uGlowGain, uGlowT;\n';
+    u.uGlowGain = glowGain; u.uGlowT = stateTime;
+    mat.userData.glowVals = Object.fromEntries(Object.entries(x.glow.params || {}).map(([k, v]) => [k, Array.isArray(v) ? v.slice() : v]));
+  }
   if (over){
     Object.assign(u, {
       tOver: { value: null }, uColR: { value: new THREE.Vector3(...lin(over.colorR)) },
@@ -412,6 +503,14 @@ function glowLayer(mat, x, jobs){
       uOver: { value: new THREE.Vector2(over.futi, over.emiK) },
     });
     jobs.push(getTexture(over.mask, { linear: true }).then(t => { u.tOver.value = t; }));
+    // RISEN TEOSTRA'S SECOND MASK (extras.over.mask2 + m2: tools\convert.py): each channel tints the albedo with its
+    // colour -- the mane and the wing membranes are pale in the albedo and take their colour here. INFERRED (a
+    // multiply; the weighted mean where channels overlap). `uv2`: the mane's mask is laid out on the second UV set.
+    if (over.mask2){
+      Object.assign(u, { tOver2: { value: null }, uM2R: { value: new THREE.Vector3(...lin(over.m2[0])) },
+        uM2G: { value: new THREE.Vector3(...lin(over.m2[1])) }, uM2B: { value: new THREE.Vector3(...lin(over.m2[2])) } });
+      jobs.push(getTexture(over.mask2, { linear: true }).then(t => { u.tOver2.value = t; }));
+    }
   }
   if (burn){
     Object.assign(u, {
@@ -421,18 +520,32 @@ function glowLayer(mat, x, jobs){
     });
     jobs.push(getTexture(burn.mask, { linear: true }).then(t => { u.tBurn.value = t; }));
   }
-  mat.userData.glow = { u };
-  mat.customProgramCacheKey = () => 'rise-glow-6' + (over ? 'o' : '') + (burn ? 'b' : '');
+  mat.userData.glow = { u, layers };
+  if (layers) applyGlow(mat);
+  // a fur material (hairBlend above) keeps its own hook: this one runs after it
+  const fur = mat.userData.hair ? mat.onBeforeCompile : null;
+  const m2 = over && over.mask2 ? (over.uv2 ? 2 : 1) : 0;          // the second mask: on UV set 1 or 2
+  const uvB = m2 === 2 ? (fur ? 'vHairUv' : 'vOverUv') : 'vMapUv';   // a fur material already carries uv1 as vHairUv
+  mat.customProgramCacheKey = () => 'rise-glow-10' + (fur ? 'h' : '') + (over ? 'o' + m2 : '') + (burn ? 'b' : '') + gKey;
   mat.onBeforeCompile = sh => {
+    if (fur) fur(sh);
     Object.assign(sh.uniforms, u);
-    const head = (over ? `uniform sampler2D tOver;
+    if (m2 === 2 && !fur)
+      sh.vertexShader = '#ifndef USE_UV1\nattribute vec2 uv1;\n#endif\nvarying vec2 vOverUv;\n' +
+        sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vOverUv = uv1;');
+    const head = (m2 === 2 && !fur ? 'varying vec2 vOverUv;\n' : '') + (m2 ? `uniform sampler2D tOver2;
+uniform vec3 uM2R, uM2G, uM2B;
+` : '') + (over ? `uniform sampler2D tOver;
 uniform vec3 uColR, uFutiCol, uEmiG, uEmiB;
 uniform vec2 uOver;
 ` : '') + (burn ? `uniform sampler2D tBurn;
 uniform vec3 uBurnCol, uBurnEmi;
 uniform vec2 uBurn;
-` : '');
-    const base = (over ? `
+` : '') + gHead;
+    const base = (m2 ? `
+  vec3 oM2 = texture2D(tOver2, ${uvB}).rgb;
+  float oS2 = oM2.r + oM2.g + oM2.b;
+  if (oS2 > 0.001) diffuseColor.rgb *= mix(vec3(1.0), (uM2R * oM2.r + uM2G * oM2.g + uM2B * oM2.b) / oS2, min(oS2, 1.0));` : '') + (over ? `
   vec3 oM = texture2D(tOver, vMapUv).rgb;
   float oW = 1.0 - uOver.x;
   float oRim = oW > 0.001 ? smoothstep(0.0, oW * 0.4, oM.r) * (1.0 - smoothstep(oW * 0.4, oW, oM.r)) : 0.0;
@@ -442,7 +555,7 @@ uniform vec2 uBurn;
   diffuseColor.rgb = mix(diffuseColor.rgb, uBurnCol, bW);` : '');
     const emi = (over ? `
   totalEmissiveRadiance += uFutiCol * oRim + (uEmiG * oM.g + uEmiB * oM.b) * uOver.y;` : '') + (burn ? `
-  totalEmissiveRadiance += uBurnEmi * bW;` : '');
+  totalEmissiveRadiance += uBurnEmi * bW;` : '') + gBody;
     sh.fragmentShader = head + sh.fragmentShader
       .replace('#include <map_fragment>', '#include <map_fragment>' + base)
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>' + emi);
@@ -491,8 +604,11 @@ export async function loadMonster(rec, ctx){
         mat = src.clone();
         // a body material whose type's state blend is read (the slime, above); not on the overlay layers
         if (STATE_KIND[mrl.type] && mrl.cb && !mrl.blend && x.parts && x.blend) stateBlend(mat, x, jobs);
-        else if (x.hair && x.hair.map) hairBlend(mat, x.hair, jobs);   // Rise fur colour (above)
-        else if ((x.over && x.over.mask) || (x.burn && x.burn.mask)) glowLayer(mat, x, jobs);  // Valstrax's masks (above)
+        else if (x.hair && x.hair.map){                              // Rise fur colour (above), and its glow
+          hairBlend(mat, x.hair, jobs);
+          if ((x.over && x.over.mask) || (x.glow && x.glow.layers && x.glow.layers.length && x.albedo)) glowLayer(mat, x, jobs);
+        }
+        else if ((x.over && x.over.mask) || (x.burn && x.burn.mask) || (x.glow && x.glow.layers && x.glow.layers.length && x.albedo)) glowLayer(mat, x, jobs);  // the Risen masks, the burn, the glow layers (above)
         if (x.anim && (x.anim.tracks || x.anim.states)) animSetup(mat, x);   // the parameters the game plays (above)
       }
       mat.wireframe = !!(ctx && ctx.wire);
