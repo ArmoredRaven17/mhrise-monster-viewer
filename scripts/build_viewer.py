@@ -545,7 +545,8 @@ def main():
                       'TEX readers. Model folders are enemy/<em|ems>NNN/VV/mod (file names found by their hashes).',
                'inferred': 'Units are metres; the damage-overlay meshes are the ones whose material name contains '
                            '"damage"; texture channels (NRRT / NRMR: normal X in A, Y in G; ALBD alpha is not opacity, '
-                           'the AlphaMap is, cut at the material\'s "Nuki"); the normal map green flip; "@" texture paths '
+                           'the AlphaMap is, cut at the material\'s "Nuki", or "DitherAlpha" on the Rakna-Kadakis where 0 is no '
+                           'cut); the normal map green flip; "@" texture paths '
                            'resolve to <path>.28.stm. bulk is a viewer construct: the area-weighted centroid of the spawn '
                            'meshes, put at the grid centre. See Rise-Extract\\CLAUDE.md.',
                'names': 'name / species from ..\\notes\\names.json (tools\\names.py: enemy type -> Tag_EM_Name text; '
